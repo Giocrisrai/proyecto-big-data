@@ -12,10 +12,11 @@ datasources:
     type: postgres
     access: proxy
     url: postgres:5432
-    database: analytics
     user: hive
     secureJsonData:
       password: hive_metastore
     jsonData:
+      # La configuracion documentada de Grafana ubica la base en jsonData.database
+      database: analytics
       sslmode: disable
-      postgresVersion: 1600
+      postgresVersion: 1800
