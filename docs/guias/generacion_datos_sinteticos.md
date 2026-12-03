@@ -151,6 +151,7 @@ docker exec bigdata-jupyter python /home/jovyan/scripts/generar_datos_streaming.
 En un notebook (ver tambien `notebooks/EA3_tiempo_real/03_spark_structured_streaming.ipynb`):
 
 ```python
+import pyspark
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 from pyspark.sql.types import StructType, StructField, StringType, LongType
@@ -158,7 +159,8 @@ from pyspark.sql.types import StructType, StructField, StringType, LongType
 spark = (
     SparkSession.builder
     .appName("consumo_kafka")
-    .config("spark.jars.packages", "org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.2")
+    # El conector debe tener la MISMA version que Spark (hoy 4.2.1)
+    .config("spark.jars.packages", f"org.apache.spark:spark-sql-kafka-0-10_2.13:{pyspark.__version__}")
     .getOrCreate()
 )
 

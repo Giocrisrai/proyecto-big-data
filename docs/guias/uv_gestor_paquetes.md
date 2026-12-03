@@ -19,8 +19,8 @@ uv reemplaza a varias herramientas del ecosistema Python en una sola:
 En el `Dockerfile` del entorno de practica usamos uv en lugar de pip para instalar dependencias:
 
 ```dockerfile
-# Instalar uv (gestor de paquetes ultrarapido de Astral)
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+# Instalar uv (gestor de paquetes ultrarapido de Astral), con version fija
+COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /usr/local/bin/uv
 
 # Instalar dependencias con uv (10-100x mas rapido que pip)
 RUN uv pip install --system --no-cache -r /tmp/requirements.txt
@@ -147,17 +147,18 @@ version = "0.1.0"
 description = "Proyecto de practica Big Data"
 requires-python = ">=3.11"
 dependencies = [
-    "pyspark>=3.5.0",
-    "pandas>=2.1.0",
+    "pyspark>=4.2.1,<4.3",
+    "pandas>=3.0.0",
     "numpy>=1.26.0",
     "matplotlib>=3.8.0",
     "seaborn>=0.13.0",
 ]
 
-[tool.uv]
-dev-dependencies = [
-    "pytest>=8.0.0",
-    "ruff>=0.4.0",
+# Dependencias de desarrollo (estandar PEP 735; reemplaza al antiguo [tool.uv] dev-dependencies)
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+    "ruff>=0.15.0",
 ]
 ```
 

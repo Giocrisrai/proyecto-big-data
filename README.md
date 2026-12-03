@@ -3,12 +3,12 @@
 > **English summary.** Practice repository for the Big Data course (BIY7131) at Duoc UC: PySpark, Kafka and Hive running on Docker. The rest of this document is in Spanish.
 
 ![DUOC UC](https://img.shields.io/badge/DUOC_UC-BIY7131-003DA5?style=flat-square)
-![Semestre](https://img.shields.io/badge/Semestre-2026--1-green?style=flat-square)
-![PySpark](https://img.shields.io/badge/PySpark-4.1-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
+![Semestre](https://img.shields.io/badge/Semestre-2027--1-green?style=flat-square)
+![PySpark](https://img.shields.io/badge/PySpark-4.2-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kafka](https://img.shields.io/badge/Apache_Kafka-3.9-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-![Hive](https://img.shields.io/badge/Apache_Hive-4.0-FDEE21?style=flat-square&logo=apachehive&logoColor=black)
-![Grafana](https://img.shields.io/badge/Grafana-11.4-F46800?style=flat-square&logo=grafana&logoColor=white)
+![Kafka](https://img.shields.io/badge/Apache_Kafka-4.4_(KRaft)-231F20?style=flat-square&logo=apachekafka&logoColor=white)
+![Hive](https://img.shields.io/badge/Apache_Hive-4.2-FDEE21?style=flat-square&logo=apachehive&logoColor=black)
+![Grafana](https://img.shields.io/badge/Grafana-13.3-F46800?style=flat-square&logo=grafana&logoColor=white)
 
 ## Descripcion
 
@@ -31,7 +31,7 @@ cd proyecto-big-data
 cp .env.example .env
 
 # 4. Levanta el entorno basico (Jupyter + Spark)
-docker-compose --profile basico up -d
+docker compose --profile basico up -d
 
 # 5. Abre JupyterLab en tu navegador
 #    http://localhost:8888?token=bigdata2026
@@ -126,7 +126,7 @@ qué hace cada pieza y el paralelo con AWS/Azure/GCP. Requiere el perfil `comple
 
 ```bash
 # Perfil necesario
-docker-compose --profile basico up -d
+docker compose --profile basico up -d
 ```
 
 ### EA2: ETL y Procesamiento Batch (perfil `basico`)
@@ -139,11 +139,12 @@ docker-compose --profile basico up -d
 | 04 | `hive_metastore.ipynb` | Hive Metastore (embebido) y tablas persistentes | basico |
 | 05 | `machine_learning_spark.ipynb` | Machine Learning con Spark MLlib | basico |
 | 06 | `visualizacion_datos.ipynb` | Visualizacion con Matplotlib, Seaborn y Plotly | basico |
+| 07 | `lakehouse_delta.ipynb` | Lakehouse con Delta Lake: ACID, MERGE, time travel | basico |
 
 ```bash
 # Todos los notebooks de EA2 corren con el perfil basico
 # (el notebook 04 usa el metastore Hive embebido de Spark, no requiere el servicio externo)
-docker-compose --profile basico up -d
+docker compose --profile basico up -d
 ```
 
 ### EA3: Procesamiento en Tiempo Real (perfil `completo`)
@@ -160,10 +161,10 @@ docker-compose --profile basico up -d
 
 ```bash
 # Para notebooks 01-03 y 07 (con Kafka / Grafana)
-docker-compose --profile completo up -d
+docker compose --profile completo up -d
 
 # Para notebooks 04-06 (sin Kafka)
-docker-compose --profile basico up -d
+docker compose --profile basico up -d
 ```
 
 ### Actividades Extras
@@ -175,6 +176,7 @@ docker-compose --profile basico up -d
 | `actividad_netflix.ipynb` | `netflix_titles.csv` | Analisis del catalogo de Netflix |
 | `actividad_avistamientos.ipynb` | `ufo_sightings.xlsx` | Analisis de avistamientos OVNI |
 | `actividad_cartas_magic.ipynb` | `cartas_magic.csv` | Analisis de cartas Magic: The Gathering |
+| `escala_mediana_duckdb_polars.ipynb` | `sales.csv`, `stores.csv` | Misma consulta en pandas, Polars, DuckDB y Spark: cuando NO hace falta un cluster |
 
 ---
 
@@ -212,29 +214,29 @@ datos sucios (nulos y anomalias) para practicar limpieza.
 
 ```bash
 # Levantar perfil basico (Jupyter + Spark)
-docker-compose --profile basico up -d
+docker compose --profile basico up -d
 
 # Levantar perfil completo (+ Kafka + Hive)
-docker-compose --profile completo up -d
+docker compose --profile completo up -d
 
 # Ver estado de los contenedores
-docker-compose ps
+docker compose ps
 
 # Ver logs de un servicio especifico
-docker-compose logs -f jupyter-spark
-docker-compose logs -f kafka
+docker compose logs -f jupyter-spark
+docker compose logs -f kafka
 
 # Detener todos los servicios
-docker-compose --profile completo down
+docker compose --profile completo down
 
 # Detener y eliminar volumenes (borra datos persistentes)
-docker-compose --profile completo down -v
+docker compose --profile completo down -v
 
 # Reiniciar un servicio especifico
-docker-compose restart jupyter-spark
+docker compose restart jupyter-spark
 
 # Reconstruir la imagen de Jupyter (tras cambios en Dockerfile)
-docker-compose build jupyter-spark
+docker compose build jupyter-spark
 ```
 
 ---
@@ -253,7 +255,7 @@ docker-compose build jupyter-spark
 | **Prometheus** | 9090 | http://localhost:9090 | completo |
 
 > Si el puerto 3000 ya esta en uso en tu equipo, cambia `GRAFANA_PORT` en `.env`
-> (por ejemplo `GRAFANA_PORT=3001`) y reinicia: `docker-compose --profile completo up -d`.
+> (por ejemplo `GRAFANA_PORT=3001`) y reinicia: `docker compose --profile completo up -d`.
 
 ---
 
@@ -341,8 +343,8 @@ Si el puerto 8888 u otro esta en uso:
 JUPYTER_PORT=8889
 
 # Reinicia los servicios
-docker-compose --profile basico down
-docker-compose --profile basico up -d
+docker compose --profile basico down
+docker compose --profile basico up -d
 ```
 
 ### Problemas de memoria / servicios se reinician
@@ -359,16 +361,16 @@ En Docker Desktop: Settings > Resources > Memory, asigna al menos **4 GB** para 
 
 ### Kafka no conecta
 
-1. Verifica que estas usando el perfil **completo**: `docker-compose --profile completo up -d`
+1. Verifica que estas usando el perfil **completo**: `docker compose --profile completo up -d`
 2. Espera ~1 minuto tras levantar los servicios para que Kafka se inicialice
-3. Comprueba los logs: `docker-compose logs kafka`
-4. Verifica que Zookeeper esta corriendo: `docker-compose ps zookeeper`
+3. Comprueba los logs: `docker compose logs kafka`
+4. Kafka 4 corre en modo **KRaft** (sin ZooKeeper): no hay un servicio `zookeeper` que revisar
 
 ### Hive no responde
 
 1. Espera ~2 minutos tras levantar el perfil completo
-2. Verifica que PostgreSQL esta corriendo: `docker-compose ps postgres`
-3. Revisa los logs: `docker-compose logs hive-metastore`
+2. Verifica que PostgreSQL esta corriendo: `docker compose ps postgres`
+3. Revisa los logs: `docker compose logs hive-metastore`
 
 ### JupyterLab no carga o da error 403
 
@@ -387,15 +389,30 @@ Dentro de JupyterLab, abre un notebook nuevo y ejecuta:
 ```
 
 Este script verifica:
-- Python >= 3.10
-- PySpark instalado y funcional (Spark >= 3.5; la imagen actual trae Spark 4.1)
-- Librerias Python (pandas, numpy, matplotlib, seaborn, openpyxl, plotly)
+- Python >= 3.11
+- PySpark instalado y funcional (Spark >= 4.2; la imagen fija Spark 4.2.1)
+- Librerias Python (pandas, pyarrow, numpy, matplotlib, seaborn, openpyxl, plotly)
 - Datasets accesibles
 - Lectura de CSV y Parquet con Spark
 - Conexion a Kafka (perfil completo)
 - Conexion a Hive Metastore (perfil completo)
 
 Las verificaciones de Kafka y Hive solo pasaran si estas usando el perfil **completo**.
+
+---
+
+## Pruebas y CI (para docentes)
+
+```bash
+uv sync                          # entorno local (Python >= 3.11.5)
+uv run ruff check .              # estilo
+uv run pytest -m "not notebooks" # pruebas de scripts (segundos, sin Java)
+uv run pytest -m notebooks       # ejecuta los notebooks sin servicios (requiere Java 17+ y rutas /home/jovyan)
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) corre lo mismo en cada push y PR.
+Las versiones vigentes y el porque de cada cambio estan en
+[docs/ACTUALIZACION_2027-1.md](docs/ACTUALIZACION_2027-1.md).
 
 ---
 
@@ -434,5 +451,5 @@ git merge upstream/main
 ---
 
 <p align="center">
-  <strong>DUOC UC</strong> | Big Data (BIY7131) | Semestre 2026-1
+  <strong>DUOC UC</strong> | Big Data (BIY7131) | Semestre 2027-1
 </p>
