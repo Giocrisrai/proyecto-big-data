@@ -17,6 +17,8 @@ docker compose --profile basico down -v 2>/dev/null
 echo "2. Eliminando datos temporales..."
 rm -rf datos/streaming/output/ 2>/dev/null
 rm -rf datos/tmp/ 2>/dev/null
+rm -rf datos/flights_parquet/ datos/flights_ejercicio_parquet/ 2>/dev/null
+rm -f datos/streaming/*_sample.jsonl datos/streaming/*_ejercicio.jsonl datos/streaming/transacciones_dash.jsonl 2>/dev/null
 
 echo "3. Limpiando checkpoints de Spark..."
 rm -rf spark-warehouse/ metastore_db/ derby.log 2>/dev/null

@@ -397,6 +397,7 @@ def enviar_a_kafka(tipo, velocidad, duracion, topic, **kwargs):
     """Envia eventos a Kafka."""
     try:
         from kafka import KafkaProducer
+        from kafka.serializer import JsonSerializer
     except ImportError:
         print("ERROR: kafka-python no instalado. Ejecuta: uv sync (o uv pip install kafka-python)")
         sys.exit(1)
@@ -410,7 +411,7 @@ def enviar_a_kafka(tipo, velocidad, duracion, topic, **kwargs):
     # Dentro de Docker el broker es kafka:29092; desde el host usar KAFKA_BOOTSTRAP=localhost:9092
     producer = KafkaProducer(
         bootstrap_servers=os.environ.get("KAFKA_BOOTSTRAP", "kafka:29092"),
-        value_serializer=lambda v: json.dumps(v).encode("utf-8"),
+        value_serializer=JsonSerializer(),  # kafka-python 3: objeto Serializer en vez de lambda
     )
 
     generador = GENERADORES[tipo]
