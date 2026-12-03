@@ -7,9 +7,10 @@ o por terminal del contenedor:
     docker exec bigdata-jupyter python /home/jovyan/scripts/streaming_a_postgres.py
 Detener con Ctrl+C / interrumpiendo el kernel.
 """
+import pyspark
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
-from pyspark.sql.types import StructType, StructField, StringType, LongType
+from pyspark.sql.types import LongType, StringType, StructField, StructType
 
 TOPIC = "transacciones"
 PG_URL = "jdbc:postgresql://postgres:5432/analytics"
@@ -25,8 +26,9 @@ spark = (
     .master("local[2]")
     .config(
         "spark.jars.packages",
-        "org.apache.spark:spark-sql-kafka-0-10_2.13:4.1.2,"
-        "org.postgresql:postgresql:42.7.4",
+        # El conector Kafka debe coincidir EXACTAMENTE con la version de Spark en uso.
+        f"org.apache.spark:spark-sql-kafka-0-10_2.13:{pyspark.__version__},"
+        "org.postgresql:postgresql:42.7.15",
     )
     .config("spark.driver.memory", "1g")
     .config("spark.sql.shuffle.partitions", "4")

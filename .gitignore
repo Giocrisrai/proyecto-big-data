@@ -43,3 +43,11 @@ datos/tmp/
 # Logs
 *.log
 logs/
+
+# Salidas que generan los notebooks al ejecutarse
+datos/flights_parquet/
+datos/flights_ejercicio_parquet/
+datos/streaming/*_sample.jsonl
+datos/streaming/*_ejercicio.jsonl
+datos/streaming/*_desafio.jsonl
+datos/streaming/transacciones_dash.jsonl

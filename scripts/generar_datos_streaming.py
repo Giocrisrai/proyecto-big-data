@@ -20,11 +20,11 @@ Uso:
 import argparse
 import csv
 import json
+import os
 import random
-import time
 import sys
+import time
 from datetime import datetime, timedelta
-
 
 # =============================================================================
 # CONFIGURACION DE PATRONES Y DISTRIBUCIONES
@@ -156,8 +156,14 @@ def factor_estacional(hora_del_dia, dia_semana):
     return factor_hora.get(hora_del_dia, 0.5) * factor_dia
 
 
-def generar_timestamp(base=datetime.now(), variacion_seg=0):
-    """Genera timestamp con posible variacion."""
+def generar_timestamp(base=None, variacion_seg=0):
+    """Genera timestamp con posible variacion.
+
+    Ojo: ``base=datetime.now()`` como valor por defecto se evaluaria UNA sola vez al
+    importar el modulo (todos los eventos con la misma hora); por eso se usa None.
+    """
+    if base is None:
+        base = datetime.now()
     if variacion_seg > 0:
         offset = random.randint(-variacion_seg, 0)
         t = base + timedelta(seconds=offset)
@@ -221,9 +227,8 @@ def generar_log(seq_id, hora_base=None, dia_base=None, **kwargs):
     response_time = max(1, int(random.gauss(base_time, base_time * 0.5)))
 
     calidad = kwargs.get("calidad", "alta")
-    if calidad == "baja":
-        if random.random() < 0.04:
-            response_time = 99999
+    if calidad == "baja" and random.random() < 0.04:
+        response_time = 99999
 
     evento = {
         "id": f"log_{seq_id:06d}",
@@ -308,7 +313,7 @@ def generar_clickstream(seq_id, hora_base=None, dia_base=None, **kwargs):
 
 def generar_stock_tick(seq_id, hora_base=None, dia_base=None, **kwargs):
     """Genera un tick de precio de acciones bursatiles."""
-    simbolo, nombre, precio_base, precio_max = random.choice(EMPRESAS)
+    simbolo, nombre, precio_base, _precio_max = random.choice(EMPRESAS)
     cambio_pct = random.gauss(0.0, 0.5)
     precio_actual = round(precio_base * (1 + cambio_pct / 100), 2)
 
@@ -393,7 +398,7 @@ def enviar_a_kafka(tipo, velocidad, duracion, topic, **kwargs):
     try:
         from kafka import KafkaProducer
     except ImportError:
-        print("ERROR: kafka-python-ng no instalado. Ejecuta: pip install kafka-python-ng")
+        print("ERROR: kafka-python no instalado. Ejecuta: uv sync (o uv pip install kafka-python)")
         sys.exit(1)
 
     if tipo not in MODO_KAFKA_COMPATIBLE:
@@ -402,8 +407,9 @@ def enviar_a_kafka(tipo, velocidad, duracion, topic, **kwargs):
         print(f"Usa --archivo para generar datos de tipo '{tipo}' a archivo.")
         sys.exit(1)
 
+    # Dentro de Docker el broker es kafka:29092; desde el host usar KAFKA_BOOTSTRAP=localhost:9092
     producer = KafkaProducer(
-        bootstrap_servers="kafka:29092",
+        bootstrap_servers=os.environ.get("KAFKA_BOOTSTRAP", "kafka:29092"),
         value_serializer=lambda v: json.dumps(v).encode("utf-8"),
     )
 

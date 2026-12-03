@@ -7,8 +7,8 @@ Uso:
     %run /home/jovyan/scripts/verificar_entorno.py
 """
 
-import sys
 import os
+import sys
 
 
 def check(nombre, funcion):
@@ -21,19 +21,18 @@ def check(nombre, funcion):
         else:
             print(f"  [FAIL] {nombre}")
             return False
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - se informa cualquier fallo como [FAIL]
         print(f"  [FAIL] {nombre} -> {e}")
         return False
 
 
 def verificar_python():
-    """Verifica version de Python."""
-    version = sys.version_info
-    return version.major == 3 and version.minor >= 10
+    """Verifica version de Python (PySpark 4.2 exige >= 3.10; 4.3 exige >= 3.11)."""
+    return sys.version_info >= (3, 11)
 
 
 def verificar_pyspark():
-    """Verifica que PySpark esta instalado y puede crear SparkSession (Spark >= 3.5)."""
+    """Verifica que PySpark esta instalado y puede crear SparkSession (Spark >= 4.2)."""
     from pyspark.sql import SparkSession
     spark = SparkSession.builder \
         .appName("verificacion_entorno") \
@@ -46,12 +45,12 @@ def verificar_pyspark():
         major, minor = (int(x) for x in version.split(".")[:2])
     except ValueError:
         return False
-    return (major, minor) >= (3, 5)
+    return (major, minor) >= (4, 2)
 
 
 def verificar_librerias():
     """Verifica librerias Python necesarias."""
-    librerias = ["pandas", "numpy", "matplotlib", "seaborn", "openpyxl", "plotly"]
+    librerias = ["pandas", "pyarrow", "numpy", "matplotlib", "seaborn", "openpyxl", "plotly"]
     faltantes = []
     for lib in librerias:
         try:
@@ -136,16 +135,14 @@ def verificar_kafka():
 
 def verificar_analytics():
     """Verifica base analytics y tabla ventas_agg (alimenta Grafana)."""
+    # No se instala nada en caliente: en un entorno uv no existe pip y, ademas, una
+    # verificacion no debe modificar el entorno. psycopg2-binary viene en la imagen
+    # Docker y en pyproject.toml.
     try:
         import psycopg2
     except ImportError:
-        import subprocess
-        subprocess.check_call(
-            [sys.executable, "-m", "pip", "install", "-q", "psycopg2-binary"],
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        import psycopg2
+        print("    Falta psycopg2: reconstruye la imagen o ejecuta 'uv sync'")
+        return False
 
     conn = psycopg2.connect(
         host="postgres",
@@ -176,8 +173,8 @@ def verificar_grafana():
 def verificar_hive():
     """Verifica que el Hive Metastore este accesible (puerto thrift 9083).
 
-    Nota: NO se usa Spark para esto. El cliente Hive que trae Spark 4.1 (v2.3)
-    no es compatible con el metastore Hive 4.0 de este entorno, asi que las
+    Nota: NO se usa Spark para esto. El cliente Hive que trae Spark 4.x (v2.3)
+    no es compatible con el metastore Hive 4.x de este entorno, asi que las
     operaciones de tabla desde Spark fallan o se cuelgan. El catalogo Hive se
     trabaja con su motor nativo (HiveServer2 + beeline). Aqui solo comprobamos
     que el servicio del metastore responde en su puerto.
@@ -190,17 +187,18 @@ def verificar_hive():
 def main():
     print("=" * 55)
     print("  VERIFICACION DEL ENTORNO BIG DATA")
-    print("  Curso BIY7131 - DUOC 2026-1")
+    print("  Curso BIY7131 - DUOC 2027-1")
     print("=" * 55)
 
     total = 0
     pasados = 0
+    pasados_basicas = 0
 
     # --- Verificaciones basicas (perfil basico) ---
     print("\n--- Verificaciones basicas ---")
     basicas = [
-        ("Python >= 3.10", verificar_python),
-        ("PySpark instalado (Spark >= 3.5)", verificar_pyspark),
+        ("Python >= 3.11", verificar_python),
+        ("PySpark instalado (Spark >= 4.2)", verificar_pyspark),
         ("Librerias Python (pandas, numpy, matplotlib, etc.)", verificar_librerias),
         ("Datasets accesibles", verificar_datasets),
         ("Spark puede leer CSV", verificar_spark_csv),
@@ -212,6 +210,7 @@ def main():
         total += 1
         if check(nombre, func):
             pasados += 1
+            pasados_basicas += 1
 
     # --- Verificaciones perfil completo ---
     print("\n--- Verificaciones perfil completo (opcional) ---")
@@ -230,11 +229,12 @@ def main():
     # --- Resumen ---
     print("\n" + "=" * 55)
     print(f"  RESULTADO: {pasados}/{total} verificaciones pasaron")
-    if pasados >= 7:
+    basico_ok = pasados_basicas == len(basicas)
+    if basico_ok:
         print("  Entorno basico OK - listo para EA1 y EA2")
     if pasados == total:
         print("  Entorno completo OK - listo para EA3")
-    elif pasados < 7:
+    elif not basico_ok:
         print("  ATENCION: hay problemas en el entorno basico")
         print("  Revisa la GUIA_INSTALACION.md para soluciones")
     print("=" * 55)
