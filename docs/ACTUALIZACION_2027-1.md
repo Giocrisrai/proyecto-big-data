@@ -64,6 +64,7 @@ Las rutas `archivo:línea` se refieren a `origin/main` antes de esta actualizaci
 | `apache/kafka:3.9.0` | `docker-compose.yml:54` | ✅ | `4.4.0` (22-oct-2026) | [Descargas Kafka](https://kafka.apache.org/community/downloads/) |
 | `CLUSTER_ID=bigdata-kafka-cluster-001` no es un UUID base64 | `docker-compose.yml:69` | ✅ | UUID válido de 22 caracteres + cómo generar otro | [KRaft ops](https://kafka.apache.org/documentation/#kraft) |
 | `kafka-python-ng` (fork sin releases desde oct-2024) | `pyproject.toml:14`, `requirements.txt:13`, `scripts/generar_datos_streaming.py:396` | ✅ | `kafka-python>=3.0` (misma API `from kafka import …`) | [PyPI kafka-python](https://pypi.org/project/kafka-python/), [PyPI kafka-python-ng](https://pypi.org/project/kafka-python-ng/) |
+| kafka-python 3.0 (jun-2026): las `lambda` como `value_serializer`/`value_deserializer` y `NewTopic` en `create_topics` quedan obsoletas (`DeprecationWarning` visible en los notebooks) | `notebooks/EA3_tiempo_real/01_kafka_introduccion.ipynb:88,111,132,157,183,192,221`, `notebooks/DEMO_servicios_vs_nube.ipynb:92,123`, `scripts/generar_datos_streaming.py` | ✅ | `kafka.serializer.JsonSerializer()` y `create_topics({"topic": {"num_partitions": n, "replication_factor": 1}})`; verificado sin avisos contra Kafka 4.4 | [CHANGES.md kafka-python 3.0.0](https://github.com/dpkp/kafka-python/blob/master/CHANGES.md) |
 | `confluent-kafka` (librdkafka) es el cliente de producción más usado | — | 📝 | No se cambia: `kafka-python` es Python puro y más didáctico. Mencionarlo en clase | [PyPI confluent-kafka](https://pypi.org/project/confluent-kafka/) |
 | Texto del curso: "Coordinación: ZooKeeper", "verifica que Zookeeper está corriendo" | `notebooks/EA1_fundamentos/04_arquitecturas_bigdata.ipynb:99`, `README.md:365`, `GUIA_INSTALACION.md:363` | ✅ | KRaft | idem |
 | Broker fijo `kafka:29092` en el generador | `scripts/generar_datos_streaming.py` | ✅ | Variable `KAFKA_BOOTSTRAP` (por defecto `kafka:29092`) para usarlo desde el host | — |
@@ -75,7 +76,7 @@ Las rutas `archivo:línea` se refieren a `origin/main` antes de esta actualizaci
 | Hive Metastore + tablas Parquet como único modelo de "tablas" del curso | `EA2-04` | 🟡 | Se mantiene (sigue siendo el catálogo de referencia) y se agrega **`EA2-07 lakehouse_delta`**: ACID, `UPDATE/DELETE/MERGE`, `DESCRIBE HISTORY`, *time travel*, `RESTORE`, control de esquema, `OPTIMIZE` | [Delta Lake docs](https://docs.delta.io/latest/index.html), [Maven delta-spark](https://repo1.maven.org/maven2/io/delta/delta-spark_2.13/) |
 | Compatibilidad: delta-spark 4.4.1 compilado con Spark 4.2.0 y en PyPI declara `pyspark<=4.2.0` | — | ✅ | Se usa por `spark.jars.packages` (solo SQL), sin el paquete pip, así no choca con pyspark 4.2.1. Verificado en Spark 4.2.1 | [PyPI delta-spark](https://pypi.org/project/delta-spark/) |
 | Iceberg: `iceberg-spark-runtime` 1.12 solo existe para Spark 4.0 y 4.1 | — | 📝 | Ver Propuestas | [Maven iceberg-spark-runtime-4.1](https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-runtime-4.1_2.13/) |
-| `apache/hive:4.0.1`, driver JDBC 42.7.4 | `docker/hive/Dockerfile:1,9` | ✅ | `4.2.1`, driver 42.7.15 | [Docker Hub apache/hive](https://hub.docker.com/r/apache/hive/tags) |
+| `apache/hive:4.0.1`, driver JDBC 42.7.4 | `docker/hive/Dockerfile:1,9` | ✅ | `4.2.1`, driver 42.7.15. Ojo: en 4.2.1 `beeline` necesita TTY (`docker exec -it`, como ya indican las guías); sin TTY falla con `Unable to create a terminal` | [Docker Hub apache/hive](https://hub.docker.com/r/apache/hive/tags) |
 
 ### 2.5 Imágenes Docker y versiones
 
@@ -101,6 +102,7 @@ Las rutas `archivo:línea` se refieren a `origin/main` antes de esta actualizaci
 | Bug: `F.avg("response_time")` pero el generador produce `response_time_ms` (el notebook fallaba) | `notebooks/EA3_tiempo_real/02_ingesta_tiempo_real.ipynb:228` | ✅ | `response_time_ms` | — |
 | `sns.boxplot(..., palette=...)` sin `hue` (deprecado en seaborn 0.14) | `notebooks/EA2_etl_batch/06_visualizacion_datos.ipynb` | ✅ | `hue="Type", legend=False` | [seaborn v0.13 release notes](https://seaborn.pydata.org/whatsnew/v0.13.0.html) |
 | ruff 0.16+ amplió el conjunto de reglas por defecto: 0.15.8 pasaba, 0.17.6 reportaba 8 problemas | `scripts/` | ✅ | Corregidos (imports, `if` anidado, variable sin uso, *shebang* sin +x, `except Exception` justificado) | [Ruff default rules](https://docs.astral.sh/ruff/default-rules/) |
+| `[tool.uv] environments = ["python_full_version >= '3.11.5'"]` quedó redundante con `requires-python >=3.11.5` y hacía fallar `uv sync --locked` / `uv lock --check` ("change in supported environments") | `pyproject.toml` | ✅ | Eliminado; el mínimo 3.11.5 queda en `requires-python` | [uv: resolution environments](https://docs.astral.sh/uv/concepts/resolution/#limited-resolution-environments) |
 | Sin CI ni pruebas | — | ✅ | `.github/workflows/ci.yml` + `tests/` (ver §3) | — |
 | Acciones de GitHub | — | ✅ | `actions/checkout@v7`, `actions/setup-java@v6`, `actions/cache@v6`, `astral-sh/setup-uv@v10.4.2` (setup-uv ya no publica la etiqueta móvil `v10`) | [checkout](https://github.com/actions/checkout/releases), [setup-uv](https://github.com/astral-sh/setup-uv/releases) |
 
@@ -115,9 +117,30 @@ Las rutas `archivo:línea` se refieren a `origin/main` antes de esta actualizaci
 
 ---
 
-## 4. Verificación
+## 4. Resultado de la verificación (3-dic-2026, MacBook M1 + OrbStack)
 
-Ver la sección **"Resultado de la verificación"** al final de este documento.
+| Qué | Cómo | Resultado |
+|---|---|---|
+| Lint | `uv run ruff check .` (ruff 0.17.6) | ✅ sin hallazgos |
+| Lock | `uv lock --check`, `uv sync --locked` | ✅ |
+| Pruebas de scripts | `uv run pytest -m "not notebooks"` en macOS | ✅ 15/15 (las 2 regresiones fallan con el código anterior, comprobado) |
+| 21 notebooks sin servicios, **dentro de la imagen del curso** (Spark 4.2.1, Java 21, Python 3.13, pandas 3.1.2) | `pytest tests/` en `biy7131-big-data-jupyter-spark` | ✅ 36/36 (21 notebooks + 15 scripts) en 5 min 29 s |
+| Mismos 21 notebooks **como en CI** (Ubuntu + Temurin 21 + `uv sync --locked`, pyspark 4.2.1 desde PyPI) | Pasos de `ci.yml` reproducidos en `eclipse-temurin:21-jdk` | ✅ 21/21 en 5 min 43 s; ruff y pytest de scripts ✅ |
+| Workflow | `actionlint` | ✅ |
+| Perfil completo | `docker compose --profile completo up -d --build` | ✅ 9 servicios arriba; Kafka 4.4 formatea en KRaft con el nuevo `CLUSTER_ID`; Hive 4.2.1 inicializa su esquema en Postgres 18 |
+| `verificar_entorno.py` | dentro de `bigdata-jupyter` | ✅ 11/11 |
+| Notebooks con Kafka | `EA3-01`, `EA3-03`, `DEMO` ejecutados completos contra el broker | ✅ sin `DeprecationWarning` de kafka-python; topics creados con la API de diccionarios |
+| Pipeline Grafana | `iniciar_dashboard_vivo.sh 120 5` | ✅ Kafka → Spark Structured Streaming (conector 4.2.1) → Postgres 18 → Grafana 13.3.2: 9/9 consultas SQL de paneles OK, ambos datasources "OK", 9/10 consultas PromQL con datos |
+| HiveServer2 | `beeline` con TTY: crear tabla Parquet, insertar, contar | ✅ `version() = 4.2.1` |
+
+**No verificado / observaciones:**
+
+- **CI en GitHub**: no se hizo *push* (por instrucción); se reprodujeron sus pasos localmente en Linux. El primer run real podría revelar diferencias de red (descarga de Delta desde Maven) o de tiempos.
+- Panel **"Lag de consumidores Kafka"** sin datos: Spark Structured Streaming no confirma *offsets* en grupos de consumidores de Kafka, así que el panel solo muestra algo con consumidores clásicos (p. ej. tras EA3-01). Comportamiento previo, no introducido por la actualización.
+- `EA3-07` (`%run streaming_a_postgres.py` bloquea por diseño) no se ejecutó como notebook; su pipeline se verificó con el script equivalente.
+- Con **tres cargas Spark en paralelo** en el Mac, `EA3-04` (widgets) se colgó una vez y falló una vez con `AssertionError` del cliente de notebooks; aislado pasó 8/8 y en las dos corridas completas pasó. Parece contención de recursos, no del notebook; si aparece en CI, ejecutar los notebooks en serie (como ahora) basta.
+- No se probó en Windows (`.bat`) ni en Mac Intel.
+- PySpark emite el `FutureWarning` de pandas 3 en cada notebook que convierte a/desde pandas (ver §2.2).
 
 ---
 
