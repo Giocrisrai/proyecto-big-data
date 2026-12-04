@@ -1,0 +1,2334 @@
+{
+ "fuente": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
+ "licencia": "Dominio publico (USGS)",
+ "nota": "Tres consultas (polling) recortadas del feed 'Past Day' del USGS con ventanas que se solapan, para practicar duplicados. En la consulta 3 se simulo una revision del sismo aka2026xwysyj (magnitud +0.2, status reviewed, updated +10 min).",
+ "consultas": [
+  {
+   "type": "FeatureCollection",
+   "metadata": {
+    "consulta": 1,
+    "generated": 1796272788643
+   },
+   "features": [
+    {
+     "type": "Feature",
+     "id": "aka2026xwsrqi",
+     "properties": {
+      "mag": 3.3,
+      "place": "298 km ESE of Attu Station, Alaska",
+      "time": 1796261988643,
+      "updated": 1796324553517,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       177.159,
+       51.716,
+       2.9
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "tx2026xsxjlo",
+     "properties": {
+      "mag": 1.5,
+      "place": "39 km ESE of Malaga, New Mexico",
+      "time": 1796262108272,
+      "updated": 1796300181993,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "tx"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -103.699,
+       32.055,
+       7.9327
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwtacn",
+     "properties": {
+      "mag": 1.7,
+      "place": "49 km N of Valdez, Alaska",
+      "time": 1796262584222,
+      "updated": 1796324759800,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -146.349,
+       61.577,
+       38.2
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwtong",
+     "properties": {
+      "mag": 1.9,
+      "place": "68 km WNW of Happy Valley, Alaska",
+      "time": 1796263587794,
+      "updated": 1796324912095,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -152.921,
+       60.09,
+       125.7
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwtyyp",
+     "properties": {
+      "mag": 1.9,
+      "place": "47 km N of Valdez, Alaska",
+      "time": 1796264304886,
+      "updated": 1796324952640,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -146.375,
+       61.555,
+       27.8
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "us6000uf8t",
+     "properties": {
+      "mag": 4.9,
+      "place": "48 km NNE of Eimeo, Australia",
+      "time": 1796264486119,
+      "updated": 1796321793708,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "mww",
+      "tsunami": 0,
+      "net": "us"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       149.3496,
+       -20.6352,
+       10
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwuinm",
+     "properties": {
+      "mag": 2.1,
+      "place": "42 km WSW of Petersville, Alaska",
+      "time": 1796264965671,
+      "updated": 1796326128945,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -151.575,
+       62.415,
+       96.4
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473011",
+     "properties": {
+      "mag": 1.29,
+      "place": "0 km NNW of The Geysers, CA",
+      "time": 1796265131940,
+      "updated": 1796265225851,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -122.758331298828,
+       38.7799987792969,
+       1.02999997138977
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "tx2026xszgim",
+     "properties": {
+      "mag": 1.8,
+      "place": "16 km ENE of Tilden, Texas",
+      "time": 1796265512292,
+      "updated": 1796294201445,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "tx"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -98.401,
+       28.54,
+       7.6136
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "us6000uf8v",
+     "properties": {
+      "mag": 4.3,
+      "place": "23 km SW of Oranjestad, Bonaire, Saint Eustatius and Saba ",
+      "time": 1796265683855,
+      "updated": 1796314888924,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "mb",
+      "tsunami": 0,
+      "net": "us"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -63.1245,
+       17.3124,
+       145.644
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "us6000uf96",
+     "properties": {
+      "mag": 2.5,
+      "place": "69 km ENE of Atka, Alaska",
+      "time": 1796265891127,
+      "updated": 1796270243040,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "us"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -173.2346,
+       52.3827,
+       9.058
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "us6000uf91",
+     "properties": {
+      "mag": 5.6,
+      "place": "southeast of Easter Island",
+      "time": 1796266625510,
+      "updated": 1796274193885,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "mww",
+      "tsunami": 0,
+      "net": "us"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -102.7044,
+       -35.7254,
+       10
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473021",
+     "properties": {
+      "mag": 1.98,
+      "place": "5 km NW of Pinnacles, CA",
+      "time": 1796266996550,
+      "updated": 1796267235140,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -121.186500549316,
+       36.5628318786621,
+       4.76000022888184
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwvonn",
+     "properties": {
+      "mag": 2,
+      "place": "83 km ENE of Lime Village, Alaska",
+      "time": 1796267180616,
+      "updated": 1796326211102,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -153.996,
+       61.654,
+       6.5
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "ci41584640",
+     "properties": {
+      "mag": 1,
+      "place": "19 km SW of Ocotillo Wells, CA",
+      "time": 1796267473400,
+      "updated": 1796307674850,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ci"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -116.29167,
+       33.03217,
+       7.03
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "pr71540688",
+     "properties": {
+      "mag": 2.21,
+      "place": "5 km SE of Maria Antonia, Puerto Rico",
+      "time": 1796268053720,
+      "updated": 1796269281490,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "pr"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -66.8483333333333,
+       17.9433333333333,
+       11.6
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwwpsg",
+     "properties": {
+      "mag": 2.8,
+      "place": "66 km S of Perryville, Alaska",
+      "time": 1796269053812,
+      "updated": 1796326292062,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -159.053,
+       55.315,
+       22.9
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "pr71540693",
+     "properties": {
+      "mag": 2.34,
+      "place": "1 km WSW of Indios, Puerto Rico",
+      "time": 1796269282120,
+      "updated": 1796270780760,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "pr"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -66.8276666666667,
+       17.9898333333333,
+       12.46
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwwunx",
+     "properties": {
+      "mag": 1.5,
+      "place": "85 km NNW of Karluk, Alaska",
+      "time": 1796269395883,
+      "updated": 1796326391553,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -154.98,
+       58.283,
+       2.8
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "uw714145031",
+     "properties": {
+      "mag": -0.16,
+      "place": "14 km NNE of Ashford, Washington",
+      "time": 1796269666330,
+      "updated": 1796274176840,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "uw"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -121.94,
+       46.8778333333333,
+       11.52
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwwyrv",
+     "properties": {
+      "mag": 3.1,
+      "place": "95 km SSE of Sand Point, Alaska",
+      "time": 1796269672969,
+      "updated": 1796326472538,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -160.125,
+       54.503,
+       24.5
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwwzzr",
+     "properties": {
+      "mag": 1.9,
+      "place": "12 km S of Clam Gulch, Alaska",
+      "time": 1796269773414,
+      "updated": 1796326558375,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -151.431,
+       60.119,
+       68.6
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "us6000uf98",
+     "properties": {
+      "mag": 4.4,
+      "place": "0 km SSE of Honmachi, Japan",
+      "time": 1796270508513,
+      "updated": 1796315242268,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "mwr",
+      "tsunami": 0,
+      "net": "us"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       130.6009,
+       32.4991,
+       10
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwxtll",
+     "properties": {
+      "mag": 3.3,
+      "place": "262 km SW of Adak, Alaska",
+      "time": 1796271066760,
+      "updated": 1796314370096,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -179.046,
+       50.072,
+       5
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "uw714145041",
+     "properties": {
+      "mag": 0.48,
+      "place": "38 km NNE of Amboy, Washington",
+      "time": 1796271553090,
+      "updated": 1796273884730,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "uw"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -122.182666666667,
+       46.2038333333333,
+       6.13
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwyawu",
+     "properties": {
+      "mag": 2.8,
+      "place": "114 km SSE of Sand Point, Alaska",
+      "time": 1796271611917,
+      "updated": 1796315113353,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -159.764,
+       54.395,
+       30.3
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwyayt",
+     "properties": {
+      "mag": 3.1,
+      "place": "89 km SSE of Sand Point, Alaska",
+      "time": 1796271636551,
+      "updated": 1796315068026,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -159.913,
+       54.609,
+       0
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "tx2026xtczfa",
+     "properties": {
+      "mag": 1,
+      "place": "7 km SE of Gardendale, Texas",
+      "time": 1796272258284,
+      "updated": 1796298064282,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "tx"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -102.321,
+       31.971,
+       8.4717
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "ci41584648",
+     "properties": {
+      "mag": 1.26,
+      "place": "23 km NE of Arvin, CA",
+      "time": 1796272541540,
+      "updated": 1796307668243,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ci"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -118.64917,
+       35.35567,
+       6.69
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473031",
+     "properties": {
+      "mag": 0.4,
+      "place": "8 km NW of The Geysers, CA",
+      "time": 1796272676540,
+      "updated": 1796272770691,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -122.822334289551,
+       38.8258323669434,
+       0.850000023841858
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "FeatureCollection",
+   "metadata": {
+    "consulta": 2,
+    "generated": 1796278188643
+   },
+   "features": [
+    {
+     "type": "Feature",
+     "id": "ci41584640",
+     "properties": {
+      "mag": 1,
+      "place": "19 km SW of Ocotillo Wells, CA",
+      "time": 1796267473400,
+      "updated": 1796307674850,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ci"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -116.29167,
+       33.03217,
+       7.03
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "pr71540688",
+     "properties": {
+      "mag": 2.21,
+      "place": "5 km SE of Maria Antonia, Puerto Rico",
+      "time": 1796268053720,
+      "updated": 1796269281490,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "pr"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -66.8483333333333,
+       17.9433333333333,
+       11.6
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwwpsg",
+     "properties": {
+      "mag": 2.8,
+      "place": "66 km S of Perryville, Alaska",
+      "time": 1796269053812,
+      "updated": 1796326292062,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -159.053,
+       55.315,
+       22.9
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "pr71540693",
+     "properties": {
+      "mag": 2.34,
+      "place": "1 km WSW of Indios, Puerto Rico",
+      "time": 1796269282120,
+      "updated": 1796270780760,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "pr"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -66.8276666666667,
+       17.9898333333333,
+       12.46
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwwunx",
+     "properties": {
+      "mag": 1.5,
+      "place": "85 km NNW of Karluk, Alaska",
+      "time": 1796269395883,
+      "updated": 1796326391553,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -154.98,
+       58.283,
+       2.8
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "uw714145031",
+     "properties": {
+      "mag": -0.16,
+      "place": "14 km NNE of Ashford, Washington",
+      "time": 1796269666330,
+      "updated": 1796274176840,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "uw"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -121.94,
+       46.8778333333333,
+       11.52
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwwyrv",
+     "properties": {
+      "mag": 3.1,
+      "place": "95 km SSE of Sand Point, Alaska",
+      "time": 1796269672969,
+      "updated": 1796326472538,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -160.125,
+       54.503,
+       24.5
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwwzzr",
+     "properties": {
+      "mag": 1.9,
+      "place": "12 km S of Clam Gulch, Alaska",
+      "time": 1796269773414,
+      "updated": 1796326558375,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -151.431,
+       60.119,
+       68.6
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "us6000uf98",
+     "properties": {
+      "mag": 4.4,
+      "place": "0 km SSE of Honmachi, Japan",
+      "time": 1796270508513,
+      "updated": 1796315242268,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "mwr",
+      "tsunami": 0,
+      "net": "us"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       130.6009,
+       32.4991,
+       10
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwxtll",
+     "properties": {
+      "mag": 3.3,
+      "place": "262 km SW of Adak, Alaska",
+      "time": 1796271066760,
+      "updated": 1796314370096,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -179.046,
+       50.072,
+       5
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "uw714145041",
+     "properties": {
+      "mag": 0.48,
+      "place": "38 km NNE of Amboy, Washington",
+      "time": 1796271553090,
+      "updated": 1796273884730,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "uw"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -122.182666666667,
+       46.2038333333333,
+       6.13
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwyawu",
+     "properties": {
+      "mag": 2.8,
+      "place": "114 km SSE of Sand Point, Alaska",
+      "time": 1796271611917,
+      "updated": 1796315113353,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -159.764,
+       54.395,
+       30.3
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwyayt",
+     "properties": {
+      "mag": 3.1,
+      "place": "89 km SSE of Sand Point, Alaska",
+      "time": 1796271636551,
+      "updated": 1796315068026,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -159.913,
+       54.609,
+       0
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "tx2026xtczfa",
+     "properties": {
+      "mag": 1,
+      "place": "7 km SE of Gardendale, Texas",
+      "time": 1796272258284,
+      "updated": 1796298064282,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "tx"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -102.321,
+       31.971,
+       8.4717
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "ci41584648",
+     "properties": {
+      "mag": 1.26,
+      "place": "23 km NE of Arvin, CA",
+      "time": 1796272541540,
+      "updated": 1796307668243,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ci"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -118.64917,
+       35.35567,
+       6.69
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473031",
+     "properties": {
+      "mag": 0.4,
+      "place": "8 km NW of The Geysers, CA",
+      "time": 1796272676540,
+      "updated": 1796272770691,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -122.822334289551,
+       38.8258323669434,
+       0.850000023841858
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwysyj",
+     "properties": {
+      "mag": 3,
+      "place": "219 km WSW of Adak, Alaska",
+      "time": 1796272935297,
+      "updated": 1796316506387,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -179.683,
+       51.322,
+       57.1
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwywny",
+     "properties": {
+      "mag": 2.7,
+      "place": "Rat Islands, Aleutian Islands, Alaska",
+      "time": 1796273131705,
+      "updated": 1796316671881,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       178.288,
+       52.033,
+       15.5
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "ci41584656",
+     "properties": {
+      "mag": 1.08,
+      "place": "9 km E of Ridgecrest, CA",
+      "time": 1796273764320,
+      "updated": 1796307651524,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ci"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -117.579,
+       35.63617,
+       4.88
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwzmhb",
+     "properties": {
+      "mag": 3.4,
+      "place": "277 km ESE of Attu Station, Alaska",
+      "time": 1796274221601,
+      "updated": 1796346048148,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       176.779,
+       51.673,
+       5
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473036",
+     "properties": {
+      "mag": 0.37,
+      "place": "11 km WNW of Cobb, CA",
+      "time": 1796274731130,
+      "updated": 1796274826154,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -122.846000671387,
+       38.8499984741211,
+       1.71000003814697
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "ci41584664",
+     "properties": {
+      "mag": 2.6,
+      "place": "38 km SW of Ludlow, CA",
+      "time": 1796274826790,
+      "updated": 1796310942350,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ci"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -116.45417,
+       34.48517,
+       1.92
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwzymt",
+     "properties": {
+      "mag": 3.7,
+      "place": "236 km WSW of Adak, Alaska",
+      "time": 1796275067962,
+      "updated": 1796316931803,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -179.988,
+       51.465,
+       4.3
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxahoc",
+     "properties": {
+      "mag": 1,
+      "place": "1 km WNW of South Van Horn, Alaska",
+      "time": 1796275693855,
+      "updated": 1796326871299,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -147.818,
+       64.816,
+       20.1
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "uw714145051",
+     "properties": {
+      "mag": 1.55,
+      "place": "22 km SE of Joseph, Oregon",
+      "time": 1796276257780,
+      "updated": 1796317251370,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "uw"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -117.0035,
+       45.233,
+       2.18
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473051",
+     "properties": {
+      "mag": 0.81,
+      "place": "9 km WNW of The Geysers, CA",
+      "time": 1796276288260,
+      "updated": 1796276386236,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -122.843330383301,
+       38.8221664428711,
+       2.20000004768372
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxaskn",
+     "properties": {
+      "mag": 2.9,
+      "place": "92 km SSE of Sand Point, Alaska",
+      "time": 1796276446979,
+      "updated": 1796326980715,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -159.898,
+       54.583,
+       5.5
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxazfz",
+     "properties": {
+      "mag": 2.1,
+      "place": "24 km SW of Trapper Creek, Alaska",
+      "time": 1796276920400,
+      "updated": 1796327581389,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -150.554,
+       62.159,
+       9.8
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "ci41584672",
+     "properties": {
+      "mag": 1.69,
+      "place": "6 km WSW of Manhattan Beach, CA",
+      "time": 1796277036900,
+      "updated": 1796277700220,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ci"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -118.4675,
+       33.857,
+       10.73
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473056",
+     "properties": {
+      "mag": 0.4,
+      "place": "4 km NNW of The Geysers, CA",
+      "time": 1796277225120,
+      "updated": 1796277320650,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -122.783164978027,
+       38.8091659545898,
+       0.0199999995529652
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxbejr",
+     "properties": {
+      "mag": 3.6,
+      "place": "271 km ESE of Attu Station, Alaska",
+      "time": 1796277273295,
+      "updated": 1796346304871,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       176.868,
+       51.917,
+       4.7
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473061",
+     "properties": {
+      "mag": 1.8,
+      "place": "30 km WNW of Bayview, CA",
+      "time": 1796277651810,
+      "updated": 1796277750512,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -124.501831054688,
+       40.8844985961914,
+       17
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "uu80167016",
+     "properties": {
+      "mag": 1.19,
+      "place": "7 km WSW of Garden City, Utah",
+      "time": 1796277912690,
+      "updated": 1796307620770,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "uu"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -111.4775,
+       41.9238333333333,
+       4.91
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxbnrh",
+     "properties": {
+      "mag": 1.8,
+      "place": "68 km NW of Eureka Roadhouse, Alaska",
+      "time": 1796278138585,
+      "updated": 1796327641451,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -147.985,
+       62.415,
+       51.4
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "type": "FeatureCollection",
+   "metadata": {
+    "consulta": 3,
+    "generated": 1796283588643
+   },
+   "features": [
+    {
+     "type": "Feature",
+     "id": "aka2026xwysyj",
+     "properties": {
+      "mag": 3.2,
+      "place": "219 km WSW of Adak, Alaska",
+      "time": 1796272935297,
+      "updated": 1796317106387,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -179.683,
+       51.322,
+       57.1
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwywny",
+     "properties": {
+      "mag": 2.7,
+      "place": "Rat Islands, Aleutian Islands, Alaska",
+      "time": 1796273131705,
+      "updated": 1796316671881,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       178.288,
+       52.033,
+       15.5
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "ci41584656",
+     "properties": {
+      "mag": 1.08,
+      "place": "9 km E of Ridgecrest, CA",
+      "time": 1796273764320,
+      "updated": 1796307651524,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ci"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -117.579,
+       35.63617,
+       4.88
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwzmhb",
+     "properties": {
+      "mag": 3.4,
+      "place": "277 km ESE of Attu Station, Alaska",
+      "time": 1796274221601,
+      "updated": 1796346048148,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       176.779,
+       51.673,
+       5
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473036",
+     "properties": {
+      "mag": 0.37,
+      "place": "11 km WNW of Cobb, CA",
+      "time": 1796274731130,
+      "updated": 1796274826154,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -122.846000671387,
+       38.8499984741211,
+       1.71000003814697
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "ci41584664",
+     "properties": {
+      "mag": 2.6,
+      "place": "38 km SW of Ludlow, CA",
+      "time": 1796274826790,
+      "updated": 1796310942350,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ci"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -116.45417,
+       34.48517,
+       1.92
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xwzymt",
+     "properties": {
+      "mag": 3.7,
+      "place": "236 km WSW of Adak, Alaska",
+      "time": 1796275067962,
+      "updated": 1796316931803,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -179.988,
+       51.465,
+       4.3
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxahoc",
+     "properties": {
+      "mag": 1,
+      "place": "1 km WNW of South Van Horn, Alaska",
+      "time": 1796275693855,
+      "updated": 1796326871299,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -147.818,
+       64.816,
+       20.1
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "uw714145051",
+     "properties": {
+      "mag": 1.55,
+      "place": "22 km SE of Joseph, Oregon",
+      "time": 1796276257780,
+      "updated": 1796317251370,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "uw"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -117.0035,
+       45.233,
+       2.18
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473051",
+     "properties": {
+      "mag": 0.81,
+      "place": "9 km WNW of The Geysers, CA",
+      "time": 1796276288260,
+      "updated": 1796276386236,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -122.843330383301,
+       38.8221664428711,
+       2.20000004768372
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxaskn",
+     "properties": {
+      "mag": 2.9,
+      "place": "92 km SSE of Sand Point, Alaska",
+      "time": 1796276446979,
+      "updated": 1796326980715,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -159.898,
+       54.583,
+       5.5
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxazfz",
+     "properties": {
+      "mag": 2.1,
+      "place": "24 km SW of Trapper Creek, Alaska",
+      "time": 1796276920400,
+      "updated": 1796327581389,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -150.554,
+       62.159,
+       9.8
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "ci41584672",
+     "properties": {
+      "mag": 1.69,
+      "place": "6 km WSW of Manhattan Beach, CA",
+      "time": 1796277036900,
+      "updated": 1796277700220,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ci"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -118.4675,
+       33.857,
+       10.73
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473056",
+     "properties": {
+      "mag": 0.4,
+      "place": "4 km NNW of The Geysers, CA",
+      "time": 1796277225120,
+      "updated": 1796277320650,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -122.783164978027,
+       38.8091659545898,
+       0.0199999995529652
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxbejr",
+     "properties": {
+      "mag": 3.6,
+      "place": "271 km ESE of Attu Station, Alaska",
+      "time": 1796277273295,
+      "updated": 1796346304871,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       176.868,
+       51.917,
+       4.7
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473061",
+     "properties": {
+      "mag": 1.8,
+      "place": "30 km WNW of Bayview, CA",
+      "time": 1796277651810,
+      "updated": 1796277750512,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -124.501831054688,
+       40.8844985961914,
+       17
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "uu80167016",
+     "properties": {
+      "mag": 1.19,
+      "place": "7 km WSW of Garden City, Utah",
+      "time": 1796277912690,
+      "updated": 1796307620770,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "uu"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -111.4775,
+       41.9238333333333,
+       4.91
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxbnrh",
+     "properties": {
+      "mag": 1.8,
+      "place": "68 km NW of Eureka Roadhouse, Alaska",
+      "time": 1796278138585,
+      "updated": 1796327641451,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -147.985,
+       62.415,
+       51.4
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "ci41584680",
+     "properties": {
+      "mag": 1.64,
+      "place": "5 km SW of Manhattan Beach, CA",
+      "time": 1796278879470,
+      "updated": 1796279096641,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ci"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -118.4585,
+       33.85583,
+       14.17
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxcmzr",
+     "properties": {
+      "mag": 3.2,
+      "place": "290 km ESE of Attu Station, Alaska",
+      "time": 1796279668641,
+      "updated": 1796346347394,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       177.051,
+       51.752,
+       6
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxcmkx",
+     "properties": {
+      "mag": 3.4,
+      "place": "138 km S of Unalaska, Alaska",
+      "time": 1796279669689,
+      "updated": 1796327776170,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -166.527,
+       52.627,
+       1.7
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "pr71540708",
+     "properties": {
+      "mag": 1.96,
+      "place": "7 km SE of Maria Antonia, Puerto Rico",
+      "time": 1796279869740,
+      "updated": 1796281810130,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "pr"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -66.8441666666667,
+       17.9221666666667,
+       12.38
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxcsro",
+     "properties": {
+      "mag": 1.4,
+      "place": "31 km W of Ester, Alaska",
+      "time": 1796280062523,
+      "updated": 1796327813071,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -148.676,
+       64.881,
+       6.9
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473066",
+     "properties": {
+      "mag": 2.08,
+      "place": "11 km NW of Pinnacles, CA",
+      "time": 1796280734260,
+      "updated": 1796280965620,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -121.232833862305,
+       36.6030006408691,
+       5.42999982833862
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxddkz",
+     "properties": {
+      "mag": 3,
+      "place": "235 km WSW of Adak, Alaska",
+      "time": 1796280805224,
+      "updated": 1796317491175,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -179.977,
+       51.468,
+       4
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxdell",
+     "properties": {
+      "mag": 3.2,
+      "place": "148 km SW of Nikolski, Alaska",
+      "time": 1796280877229,
+      "updated": 1796317532102,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -170.425,
+       52.004,
+       49
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxdfez",
+     "properties": {
+      "mag": 2,
+      "place": "11 km SW of Big Lake, Alaska",
+      "time": 1796280929090,
+      "updated": 1796327852959,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -150.097,
+       61.446,
+       35.2
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "nc75473071",
+     "properties": {
+      "mag": 2.09,
+      "place": "11 km NW of Pinnacles, CA",
+      "time": 1796281283730,
+      "updated": 1796281516160,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "nc"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -121.232666015625,
+       36.6015014648438,
+       5.57999992370605
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "hv75079587",
+     "properties": {
+      "mag": 1.85,
+      "place": "21 km WNW of Kalaoa, Hawaii",
+      "time": 1796281293220,
+      "updated": 1796281498620,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "hv"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -156.162826538086,
+       19.8234996795654,
+       14.8400001525879
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxdmbp",
+     "properties": {
+      "mag": 3,
+      "place": "241 km WSW of Adak, Alaska",
+      "time": 1796281435624,
+      "updated": 1796318737533,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       179.942,
+       51.433,
+       20
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxdopl",
+     "properties": {
+      "mag": 2.9,
+      "place": "234 km WSW of Adak, Alaska",
+      "time": 1796281579394,
+      "updated": 1796318831715,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -179.973,
+       51.49,
+       13.9
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxedbk",
+     "properties": {
+      "mag": 2.9,
+      "place": "59 km E of Sand Point, Alaska",
+      "time": 1796282578358,
+      "updated": 1796327944699,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -159.566,
+       55.342,
+       1.1
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "hv75079597",
+     "properties": {
+      "mag": 2.24,
+      "place": "10 km NE of Pāhala, Hawaii",
+      "time": 1796282852920,
+      "updated": 1796283058850,
+      "status": "automatic",
+      "type": "earthquake",
+      "magType": "md",
+      "tsunami": 0,
+      "net": "hv"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -155.404663085938,
+       19.2706661224365,
+       29.1599998474121
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxehap",
+     "properties": {
+      "mag": 2.8,
+      "place": "109 km E of Chignik, Alaska",
+      "time": 1796282855038,
+      "updated": 1796328005100,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       -156.638,
+       56.262,
+       9.8
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "us6000uf9v",
+     "properties": {
+      "mag": 4.4,
+      "place": "95 km SSW of Urakawa, Japan",
+      "time": 1796283463410,
+      "updated": 1796292869040,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "mb",
+      "tsunami": 0,
+      "net": "us"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       142.5462,
+       41.315,
+       10
+      ]
+     }
+    },
+    {
+     "type": "Feature",
+     "id": "aka2026xxeqxw",
+     "properties": {
+      "mag": 3.5,
+      "place": "299 km ESE of Attu Station, Alaska",
+      "time": 1796283537951,
+      "updated": 1796319208515,
+      "status": "reviewed",
+      "type": "earthquake",
+      "magType": "ml",
+      "tsunami": 0,
+      "net": "ak"
+     },
+     "geometry": {
+      "type": "Point",
+      "coordinates": [
+       177.051,
+       51.579,
+       18
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
