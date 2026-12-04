@@ -80,9 +80,10 @@ El *feature store* calcula las variables una vez y las entrega igual al entrenar
 
 1. **Medir** los requerimientos (eventos por segundo promedio y *peak*, GB por día, formatos, latencia exigida, retención).
 2. **Separar** restricciones duras de criterios deseables.
-3. **Ponderar** (importancia 0-5, normalizada a pesos que suman 1) y puntuar cada alternativa: `S_a = Σ w_i · p(a,i)`.
-4. **Probar la sensibilidad:** variar un peso a la vez y perturbar todos al azar; informar el margen y qué condición cambiaría la decisión.
-5. **Mapear** a servicios (GCP) y a equivalentes locales, y justificar nube u on-premise (tema 08).
+3. **Puntuar con una rúbrica**, no a ojo: cada nivel 1-5 describe algo observable y el puntaje se **deriva** de propiedades declaradas de la arquitectura (ver abajo).
+4. **Ponderar** (importancia 0-5, normalizada a pesos que suman 1): `S_a = Σ w_i · p(a,i)`. Las restricciones duras se expresan en la misma rúbrica (30 s → latencia ≥ 4; 800 ms → latencia 5) y descartan, no restan.
+5. **Probar la sensibilidad:** variar un peso a la vez y perturbar todos al azar; informar el margen, la robustez y qué condición cambiaría la decisión. Si el margen es menor que el **umbral de empate** (`max w_i`: el efecto de mover un nivel en el criterio más pesado), es un **empate técnico**.
+6. **Mapear** a servicios (GCP) y a equivalentes locales, y justificar nube u on-premise (tema 08).
 
 | Necesidad | Google Cloud | En este repositorio |
 |---|---|---|
@@ -92,7 +93,25 @@ El *feature store* calcula las variables una vez y las entrega igual al entrenar
 | Modelos | Vertex AI | Spark MLlib |
 | Paneles | Looker Studio | Grafana, Plotly |
 
-> La matriz **apoya** la decisión, no la reemplaza: puntajes y pesos son juicio y deben discutirse. Si el margen es estrecho, el informe debe decirlo.
+### Rúbrica de puntajes (resumen)
+
+Cada puntaje sale de una regla sobre **propiedades declaradas** (`PROPIEDADES` en el notebook), aplicada por `puntajes_desde_propiedades()`.
+Así se discute un hecho ("¿Kappa guarda el histórico en el broker?") y no un número suelto, y nadie puede "ajustar" un puntaje sin cambiar, a la vista, una propiedad.
+
+| Criterio | 5 | 3 | 1 | Regla |
+|---|---|---|---|---|
+| Latencia | < 1 s de punta a punta, evento por evento | ≤ 15 min (micro-lotes) | > 6 h (lote nocturno) | umbrales 1 s / 30 s / 15 min / 6 h |
+| Volumen | cómputo distribuido + buffer de *peaks* + almacenamiento que crece sin cómputo | cómputo distribuido sin lo demás | un nodo, sin buffer | 1 + 2·distribuido + buffer + almacenamiento separado |
+| Variedad | tabular + semiestructurado + no estructurado, esquema evolutivo y catálogo | 3 familias, o 2 + una práctica | 1 familia | familias + esquema evolutivo + catálogo |
+| Costo y operación | un código, nada encendido 24x7 | un código, 2 servicios 24x7 | dos códigos para la misma lógica | 5 − 2·(códigos − 1) − servicios 24x7 − 1 si **el caso** obliga a retener > 1 TB en el log |
+| Reproceso | crudo completo + **mismo código** + versiones de tabla | crudo completo pero otro código | no se guarda el crudo | crudo (1/2/3) + mismo código + versiones |
+| Gobierno | catálogo con linaje + acceso fino + versiones + el dato en un solo lugar | 2 de esas 4 | ninguna | 1 + una por práctica |
+
+Resultado en los tres casos ficticios: la plataforma educativa da una decisión clara (lakehouse, margen 0,48); la planta de agua
+(IoT sobre Lambda y Kappa, 0,11) y el fraude en retail (Lambda sobre Kappa, 0,08) son **empates técnicos**. En un empate la decisión
+la define otro factor que hay que nombrar en el informe (la red que se cae en la planta, la capacidad del equipo para sostener dos códigos en el retail).
+
+> La matriz **apoya** la decisión, no la reemplaza: propiedades, umbrales y pesos son juicio y deben discutirse. Si el margen es estrecho, el informe debe decirlo.
 
 ## Qué debe justificar un informe de arquitectura
 
