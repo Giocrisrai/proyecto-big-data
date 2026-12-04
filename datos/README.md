@@ -12,6 +12,8 @@ indica qué se verificó).
 | `flights.csv` | Vuelos 2014 desde Portland y Seattle (PDX/SEA), datos del Bureau of Transportation Statistics de EE. UU. (como el paquete R `pnwflights14`) — <https://www.transtats.bts.gov/> | Datos del gobierno de EE. UU. (dominio público) | ℹ️ origen deducido por el esquema |
 | `sales.csv`, `stores.csv` | Kaggle, competencia *Walmart Recruiting – Store Sales Forecasting* (`train.csv` y `stores.csv`; mismas 421 570 filas) — <https://www.kaggle.com/c/walmart-recruiting-store-sales-forecasting> | Reglas de la competencia (uso no comercial ligado a la competencia) | ⚠️ revisar antes de publicar; alternativa: generar ventas sintéticas con `scripts/generar_datos_streaming.py` |
 | `streaming/*.jsonl` | Sintéticos, generados con `scripts/generar_datos_streaming.py` | Propios del repositorio | ✅ |
+| `api/usgs_sismos_muestra.json` | Tres consultas grabadas (3-dic-2026) del feed público de sismos del USGS — <https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php>. Se recortaron ventanas que se solapan y se simuló la revisión de un sismo (lo indica el campo `nota` del archivo) | Dominio público (gobierno de EE. UU.) | ✅ respaldo sin red de `EA3/08` |
+| `tlc/muestra_yellow_tripdata_2024-01.parquet` (5.000 viajes), `tlc/taxi_zone_lookup.csv` | NYC Taxi & Limousine Commission, *TLC Trip Record Data*, enero de 2024 (muestra aleatoria reproducible) — <https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page> | Términos de uso de NYC Open Data — <https://www.nyc.gov/home/terms-of-use.page> | ✅ respaldo sin red de `EA2/09`; el mes completo (~50 MB) se descarga al ejecutar y queda fuera de git |
 
 ## Reglas para agregar datos
 
