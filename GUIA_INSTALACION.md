@@ -143,7 +143,7 @@ Una vez instalado Docker Desktop, asigna los recursos necesarios:
 
 ```bash
 docker --version
-docker-compose --version
+docker compose --version
 ```
 
 Ambos comandos deben mostrar la version instalada sin errores.
@@ -254,7 +254,7 @@ El archivo `.env` contiene las siguientes variables que puedes ajustar segun tu 
 | `SPARK_WORKER_CORES` | `2` | Nucleos de CPU para el worker de Spark |
 | `SPARK_MASTER_WEBUI_PORT` | `8080` | Puerto de la interfaz web del Spark Master |
 | `SPARK_WORKER_WEBUI_PORT` | `8081` | Puerto de la interfaz web del Spark Worker |
-| `JUPYTER_TOKEN` | `bigdata2026` | Token de acceso a JupyterLab |
+| `JUPYTER_TOKEN` | `bigdata2027` | Token de acceso a JupyterLab |
 | `JUPYTER_PORT` | `8888` | Puerto de JupyterLab |
 | `KAFKA_PORT` | `9092` | Puerto del broker Kafka |
 | `POSTGRES_USER` | `hive` | Usuario de PostgreSQL (Hive Metastore) |
@@ -272,7 +272,7 @@ El archivo `.env` contiene las siguientes variables que puedes ajustar segun tu 
 El perfil basico incluye JupyterLab, Spark Master y Spark Worker. Es suficiente para EA1, la mayor parte de EA2 y las actividades extras.
 
 ```bash
-docker-compose --profile basico up -d
+docker compose --profile basico up -d
 ```
 
 ### Primera ejecucion
@@ -281,7 +281,7 @@ La primera vez, Docker descargara las imagenes necesarias (~3 GB). Esto puede ta
 
 Puedes ver el progreso con:
 ```bash
-docker-compose logs -f
+docker compose logs -f
 ```
 
 Presiona `Ctrl + C` para salir de los logs sin detener los servicios.
@@ -289,7 +289,7 @@ Presiona `Ctrl + C` para salir de los logs sin detener los servicios.
 ### Verificar que los servicios estan corriendo
 
 ```bash
-docker-compose ps
+docker compose ps
 ```
 
 Deberias ver algo como:
@@ -302,8 +302,8 @@ bigdata-spark-worker    Up
 
 Si algun servicio muestra `Restarting` o `Exit`, revisa los logs:
 ```bash
-docker-compose logs jupyter-spark
-docker-compose logs spark-master
+docker compose logs jupyter-spark
+docker compose logs spark-master
 ```
 
 ---
@@ -315,7 +315,7 @@ docker-compose logs spark-master
 Abre tu navegador y ve a:
 
 ```
-http://localhost:8888?token=bigdata2026
+http://localhost:8888?token=bigdata2027
 ```
 
 > Si cambiaste `JUPYTER_PORT` o `JUPYTER_TOKEN` en `.env`, usa los valores que configuraste.
@@ -342,9 +342,9 @@ En JupyterLab, abre un notebook nuevo (Python 3) y ejecuta:
 
 El script verificara automaticamente:
 
-- Version de Python (>= 3.10)
-- PySpark 3.5.x instalado
-- Librerias Python necesarias (pandas, numpy, matplotlib, seaborn, openpyxl, plotly)
+- Version de Python (>= 3.11)
+- PySpark 4.2.x instalado (Spark >= 4.2)
+- Librerias Python necesarias (pandas, pyarrow, numpy, matplotlib, seaborn, openpyxl, plotly)
 - Datasets accesibles en `/home/jovyan/datos/`
 - Capacidad de Spark para leer CSV y escribir/leer Parquet
 - Conexion a Kafka (solo perfil completo)
@@ -360,17 +360,17 @@ El script verificara automaticamente:
 
 ## 9. Paso 7: Levantar el perfil completo (cuando se necesite)
 
-El perfil completo agrega Kafka, Zookeeper, PostgreSQL, Hive Metastore y HiveServer2. Se necesita para:
+El perfil completo agrega Kafka (modo KRaft, sin ZooKeeper), PostgreSQL, Hive Metastore, HiveServer2 y el stack de observabilidad (Prometheus, cAdvisor, kafka-exporter, Grafana). Se necesita para:
 
-- **EA2 Notebook 04:** `hive_metastore.ipynb`
-- **EA3 completa:** Todos los notebooks de procesamiento en tiempo real
+- **HiveServer2 / beeline** (el notebook EA2-04 usa el metastore embebido y corre con el perfil basico)
+- **EA3:** notebooks 01-03 y 07 (Kafka, Spark Streaming con Kafka y Grafana); 04-06 corren con el perfil basico
 
 ```bash
 # Si ya tienes el perfil basico corriendo, detienelo primero
-docker-compose --profile basico down
+docker compose --profile basico down
 
 # Levanta el perfil completo
-docker-compose --profile completo up -d
+docker compose --profile completo up -d
 ```
 
 ### Esperar a que los servicios se inicialicen
@@ -383,7 +383,7 @@ Algunos servicios tardan en estar listos:
 
 Verifica que todo esta corriendo:
 ```bash
-docker-compose ps
+docker compose ps
 ```
 
 Todos los servicios deben mostrar estado `Up`.
@@ -487,7 +487,7 @@ Si necesitas liberar espacio o desinstalar el entorno:
 cd proyecto-big-data
 
 # Detener todos los servicios y eliminar volumenes
-docker-compose --profile completo down -v
+docker compose --profile completo down -v
 ```
 
 ### Paso 2: Eliminar imagenes descargadas
@@ -500,8 +500,8 @@ docker system prune -a
 
 > **Atencion:** `docker system prune -a` elimina TODO lo de Docker en tu equipo. Si tienes otros proyectos con Docker, elimina solo las imagenes de este proyecto:
 > ```bash
-> docker rmi bitnami/spark:3.5 bitnami/kafka:3.7 bitnami/zookeeper:3.9
-> docker rmi apache/hive:4.0.1 postgres:16-alpine
+> docker rmi apache/kafka:4.4.0 postgres:18-alpine bigdata-hive:4.2.1 apache/hive:4.2.1
+> docker rmi prom/prometheus:v3.16.0 ghcr.io/google/cadvisor:v0.61.1 danielqsj/kafka-exporter:v1.11.0 grafana/grafana:13.3.2
 > docker rmi $(docker images --filter "reference=proyecto-big-data*" -q)
 > ```
 
@@ -521,5 +521,5 @@ rm -rf proyecto-big-data
 ---
 
 <p align="center">
-  <strong>DUOC UC</strong> | Big Data (BIY7131) | Semestre 2026-1
+  <strong>DUOC UC</strong> | Big Data (BIY7131) | Semestre 2027-1
 </p>

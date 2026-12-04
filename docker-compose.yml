@@ -13,7 +13,7 @@ services:
       - "${JUPYTER_PORT:-8888}:8888"
       - "${SPARK_UI_PORT:-4040}:4040"
     environment:
-      - JUPYTER_TOKEN=${JUPYTER_TOKEN:-bigdata2026}
+      - JUPYTER_TOKEN=${JUPYTER_TOKEN:-bigdata2027}
       - JUPYTER_ENABLE_LAB=yes
       - SPARK_WORKER_MEMORY=${SPARK_WORKER_MEMORY:-2g}
       - SPARK_WORKER_CORES=${SPARK_WORKER_CORES:-2}
@@ -40,18 +40,10 @@ services:
   # PERFIL COMPLETO — EA3 + Hive
   # ============================================
 
-  zookeeper:
-    image: zookeeper:3.9
-    container_name: bigdata-zookeeper
-    profiles: ["completo"]
-    environment:
-      - ZOO_ADMINSERVER_ENABLED=false
-    networks:
-      - bigdata-net
-    restart: unless-stopped
-
+  # Kafka 4.x funciona SOLO en modo KRaft (ZooKeeper se elimino en Kafka 4.0):
+  # este mismo nodo hace de broker y de controller.
   kafka:
-    image: apache/kafka:3.9.0
+    image: apache/kafka:4.4.0
     container_name: bigdata-kafka
     profiles: ["completo"]
     ports:
@@ -66,13 +58,15 @@ services:
       - KAFKA_PROCESS_ROLES=broker,controller
       - KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1
       - KAFKA_AUTO_CREATE_TOPICS_ENABLE=true
-      - CLUSTER_ID=bigdata-kafka-cluster-001
+      # Debe ser un UUID en base64 (22 caracteres). Generar otro con:
+      #   docker run --rm apache/kafka:4.4.0 /opt/kafka/bin/kafka-storage.sh random-uuid
+      - CLUSTER_ID=5L6g3nShT-eMCtK--X86sw
     networks:
       - bigdata-net
     restart: unless-stopped
 
   postgres:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     container_name: bigdata-postgres
     profiles: ["completo"]
     environment:
@@ -80,7 +74,9 @@ services:
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-hive_metastore}
       - POSTGRES_DB=${POSTGRES_DB:-metastore}
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      # Desde Postgres 18 la imagen oficial guarda los datos en /var/lib/postgresql/18/docker:
+      # se monta el directorio padre (montar .../data ya no es compatible).
+      - postgres-data:/var/lib/postgresql
       - ./docker/postgres/initdb:/docker-entrypoint-initdb.d:ro
     networks:
       - bigdata-net
@@ -90,7 +86,7 @@ services:
     build:
       context: ./docker/hive
       dockerfile: Dockerfile
-    image: bigdata-hive:4.0.1
+    image: bigdata-hive:4.2.1
     container_name: bigdata-hive-metastore
     profiles: ["completo"]
     ports:
@@ -111,7 +107,7 @@ services:
     build:
       context: ./docker/hive
       dockerfile: Dockerfile
-    image: bigdata-hive:4.0.1
+    image: bigdata-hive:4.2.1
     container_name: bigdata-hive-server
     profiles: ["completo"]
     ports:
@@ -134,7 +130,7 @@ services:
   # ============================================
 
   prometheus:
-    image: prom/prometheus:v3.1.0
+    image: prom/prometheus:v3.16.0
     container_name: bigdata-prometheus
     profiles: ["completo"]
     ports:
@@ -147,7 +143,8 @@ services:
     restart: unless-stopped
 
   cadvisor:
-    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    # Desde v0.53.0 cAdvisor publica en GHCR (gcr.io/cadvisor ya no recibe versiones nuevas)
+    image: ghcr.io/google/cadvisor:v0.61.1
     container_name: bigdata-cadvisor
     profiles: ["completo"]
     privileged: true
@@ -161,7 +158,7 @@ services:
     restart: unless-stopped
 
   kafka-exporter:
-    image: danielqsj/kafka-exporter:v1.8.0
+    image: danielqsj/kafka-exporter:v1.11.0
     container_name: bigdata-kafka-exporter
     profiles: ["completo"]
     command: ["--kafka.server=kafka:29092"]
@@ -172,14 +169,15 @@ services:
     restart: unless-stopped
 
   grafana:
-    image: grafana/grafana-oss:11.4.0
+    # grafana/grafana-oss dejo de actualizarse desde 12.4.0: la imagen oficial OSS es grafana/grafana
+    image: grafana/grafana:13.3.2
     container_name: bigdata-grafana
     profiles: ["completo"]
     ports:
       - "${GRAFANA_PORT:-3000}:3000"
     environment:
       - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-bigdata2026}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-bigdata2027}
       - GF_AUTH_ANONYMOUS_ENABLED=true
       - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
       - GF_USERS_DEFAULT_THEME=light

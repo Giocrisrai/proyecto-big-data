@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-y-pruebas:
+    name: ruff + pytest (scripts)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2  # setup-uv no publica tag "v10" movil: se fija la version
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run pytest -m "not notebooks"
+
+  notebooks:
+    name: notebooks sin servicios
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: astral-sh/setup-uv@v10.4.2  # setup-uv no publica tag "v10" movil: se fija la version
+        with:
+          python-version: "3.13"
+          enable-cache: true
+      - run: uv sync --locked
+      # Los notebooks usan las rutas del contenedor Jupyter: se replican con enlaces simbolicos.
+      - name: Rutas /home/jovyan como en Docker
+        run: |
+          sudo mkdir -p /home/jovyan/work /warehouse
+          sudo ln -s "$GITHUB_WORKSPACE/datos" /home/jovyan/datos
+          sudo ln -s "$GITHUB_WORKSPACE/scripts" /home/jovyan/scripts
+          sudo chown -R "$USER" /home/jovyan /warehouse
+      - name: Cache de paquetes Maven de Spark (Delta)
+        uses: actions/cache@v6
+        with:
+          path: ~/.ivy2*
+          key: ivy-${{ hashFiles('uv.lock') }}
+      - run: uv run pytest -m notebooks -v

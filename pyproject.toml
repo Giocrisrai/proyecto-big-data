@@ -1,17 +1,25 @@
 [project]
 name = "proyecto-big-data"
-version = "1.0.0"
-description = "Repositorio de practica Big Data - Curso BIY7131 DUOC UC 2026-1"
-requires-python = ">=3.11"
+version = "2027.1.0"
+description = "Repositorio de practica Big Data - Curso BIY7131 DUOC UC 2027-1"
+# 3.11.5+: en 3.11.0-3.11.4 quedaria una version vulnerable de soupsieve (antes se limitaba con tool.uv.environments)
+requires-python = ">=3.11.5"
 dependencies = [
-    "pyspark>=3.5.0",
-    "pandas>=2.1.0",
+    # Spark se fija a la misma linea menor que la imagen Docker (quay.io/jupyter/pyspark-notebook:spark-4.2.1).
+    # 4.2 es la linea mas nueva soportada por Delta Lake (delta-spark 4.4.x se compila contra Spark 4.2.0).
+    "pyspark>=4.2.1,<4.3",
+    "pyarrow>=18.0.0", # desde Spark 4.2 el intercambio JVM <-> Python usa Arrow por defecto
+    "pandas>=3.0.0",
     "numpy>=1.26.0",
     "openpyxl>=3.1.0",
     "matplotlib>=3.8.0",
     "seaborn>=0.13.0",
-    "plotly>=5.18.0",
-    "kafka-python-ng>=2.0.2",
+    "plotly>=6.0.0",
+    # kafka-python-ng (fork) no publica desde 2024; el proyecto original volvio a mantenerse (3.x, Kafka 4).
+    "kafka-python>=3.0.0",
+    "psycopg2-binary>=2.9.10",
+    "duckdb>=1.4.0",
+    "polars>=1.30.0",
     "tqdm>=4.66.0",
     "Faker>=22.0.0",
     "jupyter>=1.0.0",
@@ -20,8 +28,9 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "pytest>=8.0.0",
-    "ruff>=0.4.0",
+    "pytest>=9.0.0",
+    "ruff>=0.15.0",
+    "nbclient>=0.10.0",
 ]
 
 [tool.ruff]
@@ -29,6 +38,8 @@ extend-exclude = [
     "notebooks/**/*.ipynb",
 ]
 
-[tool.uv]
-# El lock se resuelve solo para Python 3.11.5+: en 3.11.0-3.11.4 quedaría una versión vulnerable de soupsieve.
-environments = ["python_full_version >= '3.11.5'"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "notebooks: ejecuta notebooks completos (lento; requiere Java 17+ y rutas /home/jovyan)",
+]

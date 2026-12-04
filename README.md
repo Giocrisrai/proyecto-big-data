@@ -3,12 +3,12 @@
 > **English summary.** Practice repository for the Big Data course (BIY7131) at Duoc UC: PySpark, Kafka and Hive running on Docker. The rest of this document is in Spanish.
 
 ![DUOC UC](https://img.shields.io/badge/DUOC_UC-BIY7131-003DA5?style=flat-square)
-![Semestre](https://img.shields.io/badge/Semestre-2026--1-green?style=flat-square)
-![PySpark](https://img.shields.io/badge/PySpark-4.1-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
+![Semestre](https://img.shields.io/badge/Semestre-2027--1-green?style=flat-square)
+![PySpark](https://img.shields.io/badge/PySpark-4.2-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
-![Kafka](https://img.shields.io/badge/Apache_Kafka-3.9-231F20?style=flat-square&logo=apachekafka&logoColor=white)
-![Hive](https://img.shields.io/badge/Apache_Hive-4.0-FDEE21?style=flat-square&logo=apachehive&logoColor=black)
-![Grafana](https://img.shields.io/badge/Grafana-11.4-F46800?style=flat-square&logo=grafana&logoColor=white)
+![Kafka](https://img.shields.io/badge/Apache_Kafka-4.4_(KRaft)-231F20?style=flat-square&logo=apachekafka&logoColor=white)
+![Hive](https://img.shields.io/badge/Apache_Hive-4.2-FDEE21?style=flat-square&logo=apachehive&logoColor=black)
+![Grafana](https://img.shields.io/badge/Grafana-13.3-F46800?style=flat-square&logo=grafana&logoColor=white)
 
 ## Descripcion
 
@@ -31,10 +31,10 @@ cd proyecto-big-data
 cp .env.example .env
 
 # 4. Levanta el entorno basico (Jupyter + Spark)
-docker-compose --profile basico up -d
+docker compose --profile basico up -d
 
 # 5. Abre JupyterLab en tu navegador
-#    http://localhost:8888?token=bigdata2026
+#    http://localhost:8888?token=bigdata2027
 ```
 
 > La primera vez Docker descargara las imagenes (~3 GB). Esto puede tardar varios minutos segun tu conexion a internet.
@@ -69,14 +69,17 @@ proyecto-big-data/
 │   ├── EA1_fundamentos/            # Experiencia de Aprendizaje 1
 │   ├── EA2_etl_batch/              # Experiencia de Aprendizaje 2
 │   ├── EA3_tiempo_real/            # Experiencia de Aprendizaje 3
-│   └── extras/                     # Actividades complementarias
-├── datos/                          # Datasets de ejemplo
+│   ├── extras/                     # Actividades complementarias
+│   └── proyecto/                   # Cuaderno del caso semestral
+├── datos/                          # Datasets de ejemplo (origen y licencias en datos/README.md)
 │   ├── flights.csv
 │   ├── sales.csv
 │   ├── stores.csv
 │   ├── netflix_titles.csv
 │   ├── ufo_sightings.xlsx
 │   ├── cartas_magic.csv
+│   ├── api/                        # Muestra grabada de la API de sismos (USGS)
+│   ├── tlc/                        # Muestra de taxis NYC + tabla de zonas
 │   └── streaming/                  # Datos generados para streaming
 │       ├── transacciones_1000.jsonl
 │       ├── logs_1000.jsonl
@@ -96,7 +99,8 @@ proyecto-big-data/
 │   ├── reset_entorno.sh            # Reset del entorno (Linux/Mac)
 │   └── reset_entorno.bat           # Reset del entorno (Windows)
 ├── docs/
-│   ├── temas/                      # Material teorico (PDFs)
+│   ├── temas/                      # Apuntes propios por tema (Markdown)
+│   ├── caso_semestral_plantilla.md # Guia del caso semestral
 │   ├── guias/                      # Guias adicionales
 │   └── referencias/                # Mapeo de labs Google Skills Boost
 ├── README.md                       # Este archivo
@@ -105,68 +109,66 @@ proyecto-big-data/
 
 ---
 
-## Guia por Experiencia de Aprendizaje
+## Mapa del curso (EA, actividad, indicador, notebook y semana)
 
-### Demo guiada: servicios locales vs nube (recomendado para empezar)
+Las cabeceras de cada notebook dicen a que **actividad del programa** corresponde. Los archivos conservan su
+nombre historico (para no romper forks ni enlaces); esta tabla es la correspondencia oficial.
+Perfil: **B** = `basico`, **C** = `completo` (Kafka/Grafana). Las semanas siguen el plan de 18 semanas;
+las semanas 5, 12, 17 y 18 son de evaluacion.
 
-El notebook `notebooks/DEMO_servicios_vs_nube.ipynb` recorre los 4 servicios del
-entorno (Spark, Kafka, Spark Structured Streaming y Hive) *funcionando*, y conecta
-cada uno con su equivalente gestionado en la nube (Dataproc, Pub/Sub, Dataflow,
-Glue/BigQuery, etc.). Ideal para la primera clase, para que los alumnos entiendan
-qué hace cada pieza y el paralelo con AWS/Azure/GCP. Requiere el perfil `completo`.
+### EA1: Conociendo Big Data (semanas 1 a 5)
 
-### EA1: Fundamentos de Big Data (perfil `basico`)
+| Sem | Actividad del programa | IL | Notebook | Perfil |
+|---|---|---|---|---|
+| 1 | 1.1 Hablemos de Big Data | IL1.1 | `EA1_fundamentos/00_que_es_big_data.ipynb` (nuevo) | B |
+| 2 | 1.2 Ecosistema on-premise y cloud | IL1.2 | `EA1_fundamentos/01_introduccion_spark.ipynb` | B |
+| 2 | 1.2 (complementario) | IL1.2 | `EA1_fundamentos/02_rdds_basico.ipynb`, `03_dataframes_intro.ipynb` | B |
+| 2 | 1.2 (demo de servicios) | IL1.2 | `DEMO_servicios_vs_nube.ipynb` | C |
+| 3 | 1.3 Gobierno de datos y ciclo de vida | IL1.3 | `EA1_fundamentos/05_gobierno_y_ciclo_de_vida.ipynb` (nuevo) | B |
+| 4 | 1.4 Arquitecturas para Big Data | IL1.4 | `EA1_fundamentos/04_arquitecturas_bigdata.ipynb` | B |
+| 3-5 | Caso semestral, entrega 1 (diseno) | IL1.1-1.4 | `proyecto/caso_semestral_plantilla.ipynb` + [guia](docs/caso_semestral_plantilla.md) | B |
 
-| # | Notebook | Descripcion |
-|---|----------|-------------|
-| 01 | `introduccion_spark.ipynb` | Primeros pasos con Apache Spark y PySpark |
-| 02 | `rdds_basico.ipynb` | Resilient Distributed Datasets (RDDs) |
-| 03 | `dataframes_intro.ipynb` | Introduccion a DataFrames de Spark |
-| 04 | `arquitecturas_bigdata.ipynb` | Arquitecturas Lambda, Kappa y componentes |
+### EA2: Plataforma ETL para datos estructurados y no estructurados (semanas 6 a 12)
 
-```bash
-# Perfil necesario
-docker-compose --profile basico up -d
-```
+| Sem | Actividad del programa | IL | Notebook | Perfil |
+|---|---|---|---|---|
+| 6 | 2.1 Ingesta estructurada y no estructurada | IL2.1 | `EA2_etl_batch/01_ingesta_datos.ipynb` | B |
+| 7 | 2.2 Transformacion de datos | IL2.2 | `EA2_etl_batch/02_transformacion_limpieza.ipynb` | B |
+| 8 | 2.3 Data Warehouse | IL2.3 | `EA2_etl_batch/03_spark_sql.ipynb`, `04_hive_metastore.ipynb` | B |
+| 8 | 2.3 Data Warehouse: modelo estrella | IL2.3 | `EA2_etl_batch/09_modelo_estrella_y_dashboard.ipynb` (nuevo, secciones 1-4) | B |
+| 9 | 2.4 Aprendizaje automatico | IL2.3 | `EA2_etl_batch/05_machine_learning_spark.ipynb` | B |
+| 10 | 2.5 Data Lake | IL2.3 | `EA2_etl_batch/07_lakehouse_delta.ipynb` | B |
+| 10 | 2.1-2.5 Pipeline con controles | IL2.1-2.3 | `EA2_etl_batch/08_pipeline_idempotente.ipynb` (nuevo) | B |
+| 11 | 2.6 Visualizacion de datos | IL2.4 | `EA2_etl_batch/06_visualizacion_datos.ipynb`, `09_...` (secciones 5-7, dashboard de 4 graficos) | B |
+| 8-12 | Caso semestral, entrega 2 (batch) | IL2.1-2.4 | `proyecto/caso_semestral_plantilla.ipynb` | B |
 
-### EA2: ETL y Procesamiento Batch (perfil `basico`)
+### EA3: Analitica en tiempo real (semanas 13 a 17)
 
-| # | Notebook | Descripcion | Perfil |
-|---|----------|-------------|--------|
-| 01 | `ingesta_datos.ipynb` | Carga de datos desde diversas fuentes | basico |
-| 02 | `transformacion_limpieza.ipynb` | Limpieza y transformacion de datos | basico |
-| 03 | `spark_sql.ipynb` | Consultas SQL sobre DataFrames | basico |
-| 04 | `hive_metastore.ipynb` | Hive Metastore (embebido) y tablas persistentes | basico |
-| 05 | `machine_learning_spark.ipynb` | Machine Learning con Spark MLlib | basico |
-| 06 | `visualizacion_datos.ipynb` | Visualizacion con Matplotlib, Seaborn y Plotly | basico |
+| Sem | Actividad del programa | IL | Notebook | Perfil |
+|---|---|---|---|---|
+| 13 | 3.1 Ingesta en tiempo real | IL3.1 | `EA3_tiempo_real/01_kafka_introduccion.ipynb` | C |
+| 13 | 3.1 | IL3.1 | `EA3_tiempo_real/02_ingesta_tiempo_real.ipynb`, `05_streaming_sin_kafka.ipynb` | B |
+| 13-14 | 3.1 + 3.2 API REST -> Kafka -> Delta sin duplicados | IL3.1, IL3.2 | `EA3_tiempo_real/08_api_kafka_delta.ipynb` (nuevo) | B (C opcional) |
+| 14 | 3.2 Procesamiento y almacenamiento en tiempo real | IL3.2 | `EA3_tiempo_real/03_spark_structured_streaming.ipynb` | C |
+| 14 | 3.2 | IL3.2 | `EA3_tiempo_real/06_watermarks_y_windows.ipynb` | B |
+| 15 | 3.3 Visualizacion y paneles de control | IL3.3 | `EA3_tiempo_real/04_dashboard_tiempo_real.ipynb` | B |
+| 15-16 | 3.3 + 3.4 Sistema extremo a extremo | IL3.1-3.3 | `EA3_tiempo_real/07_observabilidad_grafana.ipynb` + `scripts/iniciar_dashboard_vivo.*` | C |
+| 14-17 | Caso semestral, entrega 3 (tiempo real) | IL3.1-3.3 | `proyecto/caso_semestral_plantilla.ipynb` | B |
 
-```bash
-# Todos los notebooks de EA2 corren con el perfil basico
-# (el notebook 04 usa el metastore Hive embebido de Spark, no requiere el servicio externo)
-docker-compose --profile basico up -d
-```
+### Antes: numeracion vieja -> actividad del programa
 
-### EA3: Procesamiento en Tiempo Real (perfil `completo`)
+| Cabecera anterior | Ahora | Actividad del programa |
+|---|---|---|
+| EA1 Actividad 1.1 Introduccion a Spark | EA1 · Notebook 01 | 1.2 Ecosistema |
+| EA1 Actividad 1.2 RDDs | EA1 · Notebook 02 | 1.2 Ecosistema (complementario) |
+| EA1 Actividad 1.3 DataFrames | EA1 · Notebook 03 | 1.2 Ecosistema (complementario) |
+| EA1 Actividad 1.4 Arquitecturas | EA1 · Notebook 04 | 1.4 Arquitecturas |
+| EA2 Actividad 2.3b Hive | EA2 · Notebook 04 | 2.3 Data Warehouse (complementario) |
+| EA2 Actividad 2.7 Delta | EA2 · Notebook 07 | 2.5 Data Lake |
+| EA3 Actividad 3.1b / 3.1c | EA3 · Notebooks 02 / 05 | 3.1 Ingesta en tiempo real |
+| EA3 Actividad 3.2b | EA3 · Notebook 06 | 3.2 Procesamiento en tiempo real |
 
-| # | Notebook | Descripcion | Perfil |
-|---|----------|-------------|--------|
-| 01 | `kafka_introduccion.ipynb` | Introduccion a Apache Kafka | completo |
-| 02 | `ingesta_tiempo_real.ipynb` | Ingesta de datos en tiempo real con Kafka | completo |
-| 03 | `spark_structured_streaming.ipynb` | Spark Structured Streaming | completo |
-| 04 | `dashboard_tiempo_real.ipynb` | Dashboard interactivo con ipywidgets | **basico** |
-| 05 | `streaming_sin_kafka.ipynb` | Streaming offline desde JSONL (sin Kafka) | **basico** |
-| 06 | `watermarks_y_windows.ipynb` | Watermarks y ventanas (explicacion visual) | **basico** |
-| 07 | `observabilidad_grafana.ipynb` | Observabilidad con Grafana + simil cloud | completo |
-
-```bash
-# Para notebooks 01-03 y 07 (con Kafka / Grafana)
-docker-compose --profile completo up -d
-
-# Para notebooks 04-06 (sin Kafka)
-docker-compose --profile basico up -d
-```
-
-### Actividades Extras
+### Actividades Extras (perfil basico)
 
 | Notebook | Dataset | Descripcion |
 |----------|---------|-------------|
@@ -175,6 +177,17 @@ docker-compose --profile basico up -d
 | `actividad_netflix.ipynb` | `netflix_titles.csv` | Analisis del catalogo de Netflix |
 | `actividad_avistamientos.ipynb` | `ufo_sightings.xlsx` | Analisis de avistamientos OVNI |
 | `actividad_cartas_magic.ipynb` | `cartas_magic.csv` | Analisis de cartas Magic: The Gathering |
+| `escala_mediana_duckdb_polars.ipynb` | `sales.csv`, `stores.csv` | Misma consulta en pandas, Polars, DuckDB y Spark: cuando NO hace falta un cluster |
+
+> **Sin internet:** `EA2/09` (taxis NYC) y `EA3/08` (API de sismos) descargan datos publicos la primera vez y los
+> guardan en cache. Sin red, o con la variable `BIGDATA_OFFLINE=1`, usan las muestras pequenas de `datos/tlc/` y `datos/api/`.
+
+```bash
+# Perfil basico: todo lo marcado con B
+docker compose --profile basico up -d
+# Perfil completo: ademas Kafka, Hive, Postgres y Grafana (lo marcado con C)
+docker compose --profile completo up -d
+```
 
 ---
 
@@ -212,29 +225,29 @@ datos sucios (nulos y anomalias) para practicar limpieza.
 
 ```bash
 # Levantar perfil basico (Jupyter + Spark)
-docker-compose --profile basico up -d
+docker compose --profile basico up -d
 
 # Levantar perfil completo (+ Kafka + Hive)
-docker-compose --profile completo up -d
+docker compose --profile completo up -d
 
 # Ver estado de los contenedores
-docker-compose ps
+docker compose ps
 
 # Ver logs de un servicio especifico
-docker-compose logs -f jupyter-spark
-docker-compose logs -f kafka
+docker compose logs -f jupyter-spark
+docker compose logs -f kafka
 
 # Detener todos los servicios
-docker-compose --profile completo down
+docker compose --profile completo down
 
 # Detener y eliminar volumenes (borra datos persistentes)
-docker-compose --profile completo down -v
+docker compose --profile completo down -v
 
 # Reiniciar un servicio especifico
-docker-compose restart jupyter-spark
+docker compose restart jupyter-spark
 
 # Reconstruir la imagen de Jupyter (tras cambios en Dockerfile)
-docker-compose build jupyter-spark
+docker compose build jupyter-spark
 ```
 
 ---
@@ -243,7 +256,7 @@ docker-compose build jupyter-spark
 
 | Servicio | Puerto | URL | Perfil |
 |----------|--------|-----|--------|
-| **JupyterLab** | 8888 | http://localhost:8888?token=bigdata2026 | basico, completo |
+| **JupyterLab** | 8888 | http://localhost:8888?token=bigdata2027 | basico, completo |
 | **Spark UI** | 4040 | http://localhost:4040 | basico, completo |
 | **Kafka** | 9092 | `localhost:9092` (broker) | completo |
 | **Hive Metastore** | 9083 | `thrift://localhost:9083` | completo |
@@ -253,7 +266,7 @@ docker-compose build jupyter-spark
 | **Prometheus** | 9090 | http://localhost:9090 | completo |
 
 > Si el puerto 3000 ya esta en uso en tu equipo, cambia `GRAFANA_PORT` en `.env`
-> (por ejemplo `GRAFANA_PORT=3001`) y reinicia: `docker-compose --profile completo up -d`.
+> (por ejemplo `GRAFANA_PORT=3001`) y reinicia: `docker compose --profile completo up -d`.
 
 ---
 
@@ -298,29 +311,30 @@ También puedes seguir el notebook `notebooks/EA3_tiempo_real/07_observabilidad_
 
 ## Material Teorico
 
-Los PDFs del curso se encuentran en `docs/temas/`:
+Apuntes propios por tema en [`docs/temas/`](docs/temas/README.md), cada uno con enlaces a la
+documentacion oficial y abierta (Spark, Kafka, Delta Lake, Google Cloud, etc.):
 
-| Tema | Archivo |
-|------|---------|
-| Presentacion de la asignatura | `Presentación de la asignatura.pdf` |
-| Tema 1 | Introduccion a las tecnologias Big Data |
-| Tema 2 | HDFS y MapReduce |
-| Tema 3 | Spark I |
-| Tema 4 | Spark II |
-| Tema 5 | Spark III |
-| Tema 6 | Apache Kafka |
-| Tema 7 | Hive e Impala |
-| Tema 8 | Cloud Computing - Conceptos generales |
-| Tema 9 | Cloud Computing - Microsoft Azure |
-| Tema 10 | Cloud Computing - AWS |
-| Tema 11 | Cloud Computing - Google Cloud Platform |
+| # | Tema |
+|---|------|
+| 01 | [Que es Big Data](docs/temas/01_que_es_big_data.md) |
+| 02 | [Almacenamiento distribuido: HDFS, MapReduce y objetos](docs/temas/02_almacenamiento_distribuido.md) |
+| 03 | [Apache Spark: arquitectura y DataFrames](docs/temas/03_apache_spark.md) |
+| 04 | [Spark SQL, modelado dimensional y MLlib](docs/temas/04_spark_sql_modelado_mllib.md) |
+| 05 | [Apache Kafka](docs/temas/05_apache_kafka.md) |
+| 06 | [Spark Structured Streaming](docs/temas/06_structured_streaming.md) |
+| 07 | [Tablas, catalogos y lakehouse](docs/temas/07_tablas_y_lakehouse.md) |
+| 08 | [Cloud computing para datos](docs/temas/08_cloud_para_datos.md) |
+| 09 | [Gobierno de datos y ciclo de vida](docs/temas/09_gobierno_y_ciclo_de_vida.md) |
+| 10 | [Visualizacion y paneles de control](docs/temas/10_visualizacion_y_paneles.md) |
 
 Guias adicionales en `docs/guias/`:
 
-- `despliegue_cluster_gcp.pdf` - Guia de despliegue de cluster en Google Cloud Platform
-- `guia_visualizacion.pdf` - Guia de visualizacion de datos
-- `uv_gestor_paquetes.md` - [Guia de uv](docs/guias/uv_gestor_paquetes.md): gestor de paquetes Python ultrarapido (Astral)
-- `generacion_datos_sinteticos.md` - [Guia de datos sinteticos](docs/guias/generacion_datos_sinteticos.md): como simular datos batch (archivos) y streaming (Kafka)
+- [`guia_visualizacion.pdf`](docs/guias/guia_visualizacion.pdf) - *Guia de visualizacion de datos*, Generalitat de Cataluna (2019), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [`uv_gestor_paquetes.md`](docs/guias/uv_gestor_paquetes.md) - gestor de paquetes Python ultrarapido (Astral)
+- [`generacion_datos_sinteticos.md`](docs/guias/generacion_datos_sinteticos.md) - como simular datos batch (archivos) y streaming (Kafka)
+- Para desplegar Spark en Google Cloud, la referencia es la documentacion oficial de [Dataproc](https://cloud.google.com/dataproc/docs/quickstarts) y los labs de [`docs/referencias/labs_google_skillsboost.md`](docs/referencias/labs_google_skillsboost.md)
+
+El origen y la licencia de cada dataset estan en [`datos/README.md`](datos/README.md).
 
 ---
 
@@ -341,8 +355,8 @@ Si el puerto 8888 u otro esta en uso:
 JUPYTER_PORT=8889
 
 # Reinicia los servicios
-docker-compose --profile basico down
-docker-compose --profile basico up -d
+docker compose --profile basico down
+docker compose --profile basico up -d
 ```
 
 ### Problemas de memoria / servicios se reinician
@@ -359,20 +373,20 @@ En Docker Desktop: Settings > Resources > Memory, asigna al menos **4 GB** para 
 
 ### Kafka no conecta
 
-1. Verifica que estas usando el perfil **completo**: `docker-compose --profile completo up -d`
+1. Verifica que estas usando el perfil **completo**: `docker compose --profile completo up -d`
 2. Espera ~1 minuto tras levantar los servicios para que Kafka se inicialice
-3. Comprueba los logs: `docker-compose logs kafka`
-4. Verifica que Zookeeper esta corriendo: `docker-compose ps zookeeper`
+3. Comprueba los logs: `docker compose logs kafka`
+4. Kafka 4 corre en modo **KRaft** (sin ZooKeeper): no hay un servicio `zookeeper` que revisar
 
 ### Hive no responde
 
 1. Espera ~2 minutos tras levantar el perfil completo
-2. Verifica que PostgreSQL esta corriendo: `docker-compose ps postgres`
-3. Revisa los logs: `docker-compose logs hive-metastore`
+2. Verifica que PostgreSQL esta corriendo: `docker compose ps postgres`
+3. Revisa los logs: `docker compose logs hive-metastore`
 
 ### JupyterLab no carga o da error 403
 
-1. Asegurate de incluir el token en la URL: `http://localhost:8888?token=bigdata2026`
+1. Asegurate de incluir el token en la URL: `http://localhost:8888?token=bigdata2027`
 2. Si cambiaste el token en `.env`, usa el nuevo valor
 3. Limpia la cache del navegador o abre en ventana de incognito
 
@@ -387,15 +401,34 @@ Dentro de JupyterLab, abre un notebook nuevo y ejecuta:
 ```
 
 Este script verifica:
-- Python >= 3.10
-- PySpark instalado y funcional (Spark >= 3.5; la imagen actual trae Spark 4.1)
-- Librerias Python (pandas, numpy, matplotlib, seaborn, openpyxl, plotly)
+- Python >= 3.11
+- PySpark instalado y funcional (Spark >= 4.2; la imagen fija Spark 4.2.1)
+- Librerias Python (pandas, pyarrow, numpy, matplotlib, seaborn, openpyxl, plotly)
 - Datasets accesibles
 - Lectura de CSV y Parquet con Spark
 - Conexion a Kafka (perfil completo)
 - Conexion a Hive Metastore (perfil completo)
 
 Las verificaciones de Kafka y Hive solo pasaran si estas usando el perfil **completo**.
+
+---
+
+## Pruebas y CI (para docentes)
+
+```bash
+uv sync                          # entorno local (Python >= 3.11.5)
+uv run ruff check .              # estilo
+uv run pytest -m "not notebooks" # pruebas de scripts (segundos, sin Java)
+uv run pytest -m notebooks       # ejecuta los notebooks sin servicios (requiere Java 17+ y rutas /home/jovyan)
+```
+
+La prueba de notebooks fija `BIGDATA_OFFLINE=1`: `EA2/09` y `EA3/08` usan las muestras de `datos/tlc/` y `datos/api/`
+en vez de descargar. `tests/test_estructura_notebooks.py` (rapida, sin Java) exige que cada notebook nuevo este en
+la lista de CI o declarado como "requiere servicios", y que su cabecera indique la actividad del programa.
+
+GitHub Actions (`.github/workflows/ci.yml`) corre lo mismo en cada push y PR.
+Las versiones vigentes y el porque de cada cambio estan en
+[docs/ACTUALIZACION_2027-1.md](docs/ACTUALIZACION_2027-1.md).
 
 ---
 
@@ -434,5 +467,5 @@ git merge upstream/main
 ---
 
 <p align="center">
-  <strong>DUOC UC</strong> | Big Data (BIY7131) | Semestre 2026-1
+  <strong>DUOC UC</strong> | Big Data (BIY7131) | Semestre 2027-1
 </p>
