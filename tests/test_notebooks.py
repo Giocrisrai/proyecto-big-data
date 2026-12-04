@@ -9,12 +9,13 @@ dentro del contenedor (ver docs/ACTUALIZACION_2027-1.md, seccion "Verificacion")
 
 import os
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
 
-nbformat = pytest.importorskip("nbformat")
-nbclient = pytest.importorskip("nbclient")
+pytest.importorskip("nbclient")
 
 RAIZ = Path(__file__).resolve().parents[1]
 
@@ -60,23 +61,36 @@ def _entorno_disponible():
     )
 
 
+# Cada notebook se ejecuta en un proceso nuevo: con ~28 kernels seguidos en el mismo proceso,
+# nbclient llego a quedarse esperando para siempre en EA3-04 (widgets) aunque el notebook pasa solo.
+# El proceso aparte aisla esos efectos y el timeout convierte un cuelgue en una falla.
+EJECUTOR = """
+import sys, nbformat, nbclient
+nb = nbformat.read(sys.argv[1], as_version=4)
+nbclient.NotebookClient(nb, timeout=900, kernel_name="python3",
+                        resources={"metadata": {"path": sys.argv[2]}}).execute()
+"""
+
+
 @pytest.mark.notebooks
 @pytest.mark.skipif(
     not _entorno_disponible(),
     reason="faltan Java o las rutas /home/jovyan del contenedor",
 )
 @pytest.mark.parametrize("relativo", NOTEBOOKS)
-def test_notebook_se_ejecuta(relativo, tmp_path, monkeypatch):
-    # Sin red: los notebooks que descargan (TLC, API del USGS) usan las muestras de datos/.
-    # El kernel hereda el entorno de este proceso.
-    monkeypatch.setenv("BIGDATA_OFFLINE", "1")
+def test_notebook_se_ejecuta(relativo, tmp_path):
     ruta = RAIZ / "notebooks" / relativo
-    nb = nbformat.read(ruta, as_version=4)
-    cliente = nbclient.NotebookClient(
-        nb,
-        timeout=900,
-        kernel_name="python3",
-        # Se ejecuta en un directorio temporal para no ensuciar el repo con salidas.
-        resources={"metadata": {"path": str(tmp_path)}},
-    )
-    cliente.execute()
+    # Sin red: los notebooks que descargan (TLC, API del USGS) usan las muestras de datos/.
+    entorno = {**os.environ, "BIGDATA_OFFLINE": "1"}
+    try:
+        r = subprocess.run(
+            [sys.executable, "-c", EJECUTOR, str(ruta), str(tmp_path)],  # tmp_path: no ensuciar el repo
+            env=entorno,
+            check=False,  # el codigo de salida se revisa abajo para mostrar el error
+            capture_output=True,
+            text=True,
+            timeout=1200,
+        )
+    except subprocess.TimeoutExpired:
+        pytest.fail(f"{relativo} no termino en 20 minutos")
+    assert r.returncode == 0, r.stderr[-4000:]
