@@ -108,5 +108,5 @@ Los labs de Google Cloud Skills Boost son **opcionales y complementarios**:
 ---
 
 <p align="center">
-  <strong>DUOC UC</strong> | Big Data (BIY7131) | Semestre 2026-1
+  <strong>DUOC UC</strong> | Big Data (BIY7131) | Semestre 2027-1
 </p>

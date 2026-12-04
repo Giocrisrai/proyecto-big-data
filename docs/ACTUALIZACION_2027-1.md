@@ -54,7 +54,7 @@ Las rutas `archivo:línea` se refieren a `origin/main` antes de esta actualizaci
 | Copy-on-Write: la asignación encadenada (`df[a][b] = x`) deja de modificar el original | Notebooks | ℹ️ | Búsqueda de patrones `][...] =`, `inplace=True`, `fillna(method=)`, `applymap`, `== object`: **ninguno** en código pandas | idem |
 | dtype `str` por defecto (antes `object`) | `EA2-01` (Excel) | ✅ | Usado a favor: `astype("str")` para columnas mezcladas | idem |
 | Resolución de fechas por defecto en microsegundos (`datetime64[us]`) | `EA2-06` (`pd.to_datetime`) | ℹ️ | Solo se grafica; no hay conversión a enteros | idem |
-| **PySpark 4.2.1 (y 4.3.0 y `master`) emite `FutureWarning: PySpark does not yet fully support pandas >= 3.0.0 … recommended pandas < 3.0.0`** | Al primer `toPandas()` / `createDataFrame(pandas)` | 🟡 | Se mantiene pandas 3: los 21 notebooks sin servicios corren completos y sin diferencias de resultado. El aviso es genérico (apunta sobre todo a la API pandas-on-Spark, que el curso no usa). **Decisión para el profesor** (ver Dudas). Volver atrás = `pandas>=2.3,<3` en `pyproject.toml` y `requirements.txt` | [`pyspark/sql/pandas/utils.py` v4.2.1](https://github.com/apache/spark/blob/v4.2.1/python/pyspark/sql/pandas/utils.py) |
+| **PySpark 4.2.1 (y 4.3.0 y `master`) emite `FutureWarning: PySpark does not yet fully support pandas >= 3.0.0 … recommended pandas < 3.0.0`** | Al primer `toPandas()` / `createDataFrame(pandas)` | ✅ | **Decidido: se mantiene pandas 3.** Los notebooks sin servicios corren completos y sin diferencias de resultado. El aviso es genérico (apunta sobre todo a la API pandas-on-Spark, que el curso no usa). `EA1-01` lo explica a los alumnos y trae una celda que lo silencia **solo a él** (`warnings.filterwarnings("ignore", message="PySpark does not yet fully support pandas", category=FutureWarning)`). Volver atrás si aparece un fallo real en aula = `pandas>=2.3,<3` en `pyproject.toml` y `requirements.txt` | [`pyspark/sql/pandas/utils.py` v4.2.1](https://github.com/apache/spark/blob/v4.2.1/python/pyspark/sql/pandas/utils.py) |
 
 ### 2.3 Kafka
 
@@ -164,9 +164,9 @@ Ordenadas por valor/esfuerzo. Esfuerzo: **S** ≤ 1 día · **M** 2-4 días · *
 
 ## 6. Dudas para el profesor
 
-1. **pandas 3 vs aviso de PySpark** (§2.2): ¿mantenemos pandas 3 (todo corre; los alumnos verán un `FutureWarning`) o fijamos `pandas<3` mientras Spark no lo soporte oficialmente?
+1. ~~**pandas 3 vs aviso de PySpark**~~ **Resuelto** (§2.2): se mantiene pandas 3 y se explica el aviso en `EA1-01`.
 2. **Spark 4.2 en vez de 4.3**: se priorizó tener Delta Lake. Si prefieres 4.3 (lo último) se pierde `EA2-07` hasta que Delta publique soporte.
 3. **Repo privado vs público**: el README aún dice a los alumnos que hagan *fork* y sincronicen con `Giocrisrai/proyecto-big-data` (público). ¿El repo de 2027-1 será este privado (y cómo accederán los alumnos) o se publicará una copia?
 4. El README menciona una rama **`soluciones`** que no existe en `origin` (este repo). ¿Se migrará?
-5. `JUPYTER_TOKEN`/`GRAFANA_PASSWORD` por defecto siguen como `bigdata2026`: ¿cambiarlos a `bigdata2027`? (se dejó igual para no desalinear las guías PDF).
+5. ~~`JUPYTER_TOKEN`/`GRAFANA_PASSWORD` por defecto~~ **Resuelto:** pasan a `bigdata2027` (`.env.example`, `docker-compose.yml`, README, guía). Quien ya tenga un `.env` copiado conserva su valor anterior hasta volver a copiarlo.
 6. Los PDF de `docs/temas/` (Tema 6 Kafka, Tema 7 Hive) probablemente mencionan ZooKeeper y Hive como estado del arte; no se editaron.

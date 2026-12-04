@@ -34,7 +34,7 @@ cp .env.example .env
 docker compose --profile basico up -d
 
 # 5. Abre JupyterLab en tu navegador
-#    http://localhost:8888?token=bigdata2026
+#    http://localhost:8888?token=bigdata2027
 ```
 
 > La primera vez Docker descargara las imagenes (~3 GB). Esto puede tardar varios minutos segun tu conexion a internet.
@@ -245,7 +245,7 @@ docker compose build jupyter-spark
 
 | Servicio | Puerto | URL | Perfil |
 |----------|--------|-----|--------|
-| **JupyterLab** | 8888 | http://localhost:8888?token=bigdata2026 | basico, completo |
+| **JupyterLab** | 8888 | http://localhost:8888?token=bigdata2027 | basico, completo |
 | **Spark UI** | 4040 | http://localhost:4040 | basico, completo |
 | **Kafka** | 9092 | `localhost:9092` (broker) | completo |
 | **Hive Metastore** | 9083 | `thrift://localhost:9083` | completo |
@@ -375,7 +375,7 @@ En Docker Desktop: Settings > Resources > Memory, asigna al menos **4 GB** para 
 
 ### JupyterLab no carga o da error 403
 
-1. Asegurate de incluir el token en la URL: `http://localhost:8888?token=bigdata2026`
+1. Asegurate de incluir el token en la URL: `http://localhost:8888?token=bigdata2027`
 2. Si cambiaste el token en `.env`, usa el nuevo valor
 3. Limpia la cache del navegador o abre en ventana de incognito
 

@@ -254,7 +254,7 @@ El archivo `.env` contiene las siguientes variables que puedes ajustar segun tu 
 | `SPARK_WORKER_CORES` | `2` | Nucleos de CPU para el worker de Spark |
 | `SPARK_MASTER_WEBUI_PORT` | `8080` | Puerto de la interfaz web del Spark Master |
 | `SPARK_WORKER_WEBUI_PORT` | `8081` | Puerto de la interfaz web del Spark Worker |
-| `JUPYTER_TOKEN` | `bigdata2026` | Token de acceso a JupyterLab |
+| `JUPYTER_TOKEN` | `bigdata2027` | Token de acceso a JupyterLab |
 | `JUPYTER_PORT` | `8888` | Puerto de JupyterLab |
 | `KAFKA_PORT` | `9092` | Puerto del broker Kafka |
 | `POSTGRES_USER` | `hive` | Usuario de PostgreSQL (Hive Metastore) |
@@ -315,7 +315,7 @@ docker compose logs spark-master
 Abre tu navegador y ve a:
 
 ```
-http://localhost:8888?token=bigdata2026
+http://localhost:8888?token=bigdata2027
 ```
 
 > Si cambiaste `JUPYTER_PORT` o `JUPYTER_TOKEN` en `.env`, usa los valores que configuraste.
