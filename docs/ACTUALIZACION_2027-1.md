@@ -186,8 +186,8 @@ usaron la numeración de actividades, los códigos de indicadores (IL) y el orde
 | 12 PDF de `docs/temas/` (diapositivas de otra universidad) | Retirados. Reemplazo: 10 apuntes propios en Markdown (`docs/temas/01..10`) que enlazan documentación oficial y abierta |
 | `docs/guias/despliegue_cluster_gcp.pdf` (plantilla de actividad de otra universidad) | Retirado; el README remite a la guía oficial de Dataproc y a los labs de Skills Boost |
 | `docs/guias/guia_visualizacion.pdf` (Generalitat de Cataluña, 2019) | Se mantiene: licencia **CC BY 4.0** (verificada en el propio PDF); atribución en README y tema 10 |
-| Datasets | Origen y licencia en `datos/README.md`. Netflix: CC0 (verificado). **Magic** (© autores originales) y **Walmart** (reglas de competencia de Kaggle): uso interno, no publicar. OVNI: licencia no verificada |
-| Historial de git | Los PDF siguen en commits anteriores. Si el repositorio se hará público, hay que reescribir el historial (`git filter-repo`) o publicar una copia sin historia. **No se hizo** (requiere *force push*) |
+| Datasets | Auditoría del 2026-12-04 en [`DATOS_Y_LICENCIAS.md`](DATOS_Y_LICENCIAS.md). Netflix: CC0 (verificado). **Magic** (© autores originales), **Walmart** (reglas de competencia de Kaggle) y **OVNI** (licencia no verificable) se retiraron del árbol y se reemplazaron por datos sintéticos con el mismo esquema (`scripts/generar_datos_batch.py`) |
+| Historial de git | Los PDF (y los datasets Magic/Walmart/OVNI originales) siguen en commits anteriores. Si el repositorio se hará público, hay que reescribir el historial (`git filter-repo`) o publicar una copia sin historia. **No se hizo** (requiere *force push*) |
 
 ### 7.2 Numeración de actividades
 

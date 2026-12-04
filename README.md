@@ -71,7 +71,7 @@ proyecto-big-data/
 │   ├── EA3_tiempo_real/            # Experiencia de Aprendizaje 3
 │   ├── extras/                     # Actividades complementarias
 │   └── proyecto/                   # Cuaderno del caso semestral
-├── datos/                          # Datasets de ejemplo (origen y licencias en datos/README.md)
+├── datos/                          # Datasets de ejemplo (origen y licencias: docs/DATOS_Y_LICENCIAS.md)
 │   ├── flights.csv
 │   ├── sales.csv
 │   ├── stores.csv
@@ -91,6 +91,7 @@ proyecto-big-data/
 ├── scripts/
 │   ├── verificar_entorno.py        # Verificacion del entorno
 │   ├── generar_datos_streaming.py  # Generador de datos en tiempo real
+│   ├── generar_datos_batch.py      # Generador de ventas, cartas y avistamientos sinteticos
 │   ├── streaming_a_postgres.py     # Job Spark: Kafka -> Postgres (Grafana)
 │   ├── iniciar_dashboard_vivo.sh   # Arranque automatico del pipeline (Linux/Mac)
 │   ├── iniciar_dashboard_vivo.bat  # Arranque automatico del pipeline (Windows)
@@ -206,6 +207,9 @@ docker exec bigdata-jupyter python /home/jovyan/scripts/generar_datos_streaming.
 docker exec bigdata-jupyter python /home/jovyan/scripts/generar_datos_streaming.py \
   --tipo transacciones --velocidad 5 --duracion 600 --topic transacciones
 ```
+
+Los datasets batch `sales.csv`, `stores.csv`, `cartas_magic.csv` y `ufo_sightings.xlsx` tambien son sinteticos y se regeneran con
+`uv run python scripts/generar_datos_batch.py --salida datos`.
 
 Tipos disponibles: `transacciones`, `logs`, `iot` (batch y streaming),
 `clickstream`, `stock`, `social` (solo batch). Con `--calidad baja` se generan
@@ -336,7 +340,7 @@ Guias adicionales en `docs/guias/`:
 - [`generacion_datos_sinteticos.md`](docs/guias/generacion_datos_sinteticos.md) - como simular datos batch (archivos) y streaming (Kafka)
 - Para desplegar Spark en Google Cloud, la referencia es la documentacion oficial de [Dataproc](https://cloud.google.com/dataproc/docs/quickstarts) y los labs de [`docs/referencias/labs_google_skillsboost.md`](docs/referencias/labs_google_skillsboost.md)
 
-El origen y la licencia de cada dataset estan en [`datos/README.md`](datos/README.md).
+El origen, la licencia y la atribucion de cada dataset estan en [`docs/DATOS_Y_LICENCIAS.md`](docs/DATOS_Y_LICENCIAS.md) (resumen en [`datos/README.md`](datos/README.md)). Los datos de ventas, cartas y avistamientos son **sinteticos** (`scripts/generar_datos_batch.py`).
 
 ---
 
