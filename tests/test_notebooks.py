@@ -28,6 +28,7 @@ NOTEBOOKS = [
     "EA1_fundamentos/03_dataframes_intro.ipynb",
     "EA1_fundamentos/04_arquitecturas_bigdata.ipynb",
     "EA1_fundamentos/05_gobierno_y_ciclo_de_vida.ipynb",
+    "EA1_fundamentos/06_casos_de_arquitectura.ipynb",
     "EA2_etl_batch/01_ingesta_datos.ipynb",
     "EA2_etl_batch/02_transformacion_limpieza.ipynb",
     "EA2_etl_batch/03_spark_sql.ipynb",

@@ -40,7 +40,7 @@ def test_notebooks_del_curso_declaran_actividad_del_programa(relativo):
 
 def test_notebooks_nuevos_sin_salidas_guardadas():
     # Los notebooks de 2027-1 se versionan limpios (algunos antiguos guardan salidas a proposito).
-    nuevos = [n for n in TODOS if n.startswith(("EA1_fundamentos/00", "EA1_fundamentos/05", "EA2_etl_batch/08",
+    nuevos = [n for n in TODOS if n.startswith(("EA1_fundamentos/00", "EA1_fundamentos/05", "EA1_fundamentos/06", "EA2_etl_batch/08",
                                                 "EA2_etl_batch/09", "EA3_tiempo_real/08", "proyecto/"))]
     for relativo in nuevos:
         nb = json.loads((CARPETA / relativo).read_text(encoding="utf-8"))

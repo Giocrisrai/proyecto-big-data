@@ -126,6 +126,7 @@ las semanas 5, 12, 17 y 18 son de evaluacion.
 | 2 | 1.2 (demo de servicios) | IL1.2 | `DEMO_servicios_vs_nube.ipynb` | C |
 | 3 | 1.3 Gobierno de datos y ciclo de vida | IL1.3 | `EA1_fundamentos/05_gobierno_y_ciclo_de_vida.ipynb` (nuevo) | B |
 | 4 | 1.4 Arquitecturas para Big Data | IL1.4 | `EA1_fundamentos/04_arquitecturas_bigdata.ipynb` | B |
+| 4 | 1.4 Casos de arquitectura (matriz de decision batch / tiempo real / hibrido) | IL1.4 | `EA1_fundamentos/06_casos_de_arquitectura.ipynb` (nuevo) | B |
 | 3-5 | Caso semestral, entrega 1 (diseno) | IL1.1-1.4 | `proyecto/caso_semestral_plantilla.ipynb` + [guia](docs/caso_semestral_plantilla.md) | B |
 
 ### EA2: Plataforma ETL para datos estructurados y no estructurados (semanas 6 a 12)
@@ -326,6 +327,7 @@ documentacion oficial y abierta (Spark, Kafka, Delta Lake, Google Cloud, etc.):
 | 08 | [Cloud computing para datos](docs/temas/08_cloud_para_datos.md) |
 | 09 | [Gobierno de datos y ciclo de vida](docs/temas/09_gobierno_y_ciclo_de_vida.md) |
 | 10 | [Visualizacion y paneles de control](docs/temas/10_visualizacion_y_paneles.md) |
+| 11 | [Casos de arquitectura y matriz de decision](docs/temas/11_casos_de_arquitectura.md) |
 
 Guias adicionales en `docs/guias/`:
 

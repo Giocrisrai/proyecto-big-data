@@ -203,6 +203,7 @@ nombres de archivo** (los forks de alumnos y enlaces siguen funcionando). Cada n
 |---|---|---|---|
 | `EA1_fundamentos/00_que_es_big_data.ipynb` | 1.1 · IL1.1, IL1.2 | 5V con casos propios, árbol "¿necesito Big Data?", batch vs streaming ejecutable, tabla GCP ↔ repo, misma consulta en pandas/DuckDB/Spark en 3 tamaños | ✅ |
 | `EA1_fundamentos/05_gobierno_y_ciclo_de_vida.ipynb` | 1.3 · IL1.3 | Catálogo (`COMMENT`, `TBLPROPERTIES`, `DESCRIBE DETAIL`), calidad (`CHECK`, cuarentena), seudonimización y vista sin datos personales, registro de linaje, *time travel* para reproducir un reporte, retención (`DELETE` + `VACUUM`), supresión de un titular verificada leyendo los Parquet | ✅ |
+| `EA1_fundamentos/06_casos_de_arquitectura.ipynb` | 1.4 · IL1.4 | Arquitecturas de referencia (Lambda, Kappa, lakehouse medallón, IoT, plataforma de ML), matriz de decisión ponderada en pandas con restricciones duras, sensibilidad y robustez, tres casos propios y ficticios (planta de agua, fraude en retail, plataforma educativa) con mapeo a GCP y al repositorio, ejercicio final y lista de verificación del informe | ✅ |
 | `EA2_etl_batch/08_pipeline_idempotente.ipynb` | 2.1-2.5 · IL2.1-2.3 | Esquema explícito + registros corruptos, cuarentena, `dropDuplicates` + `MERGE`, `replaceWhere` por fecha, tabla `control_ejecuciones` (OK/OMITIDA/ERROR), pendientes, **pruebas de re-ejecución con `assert`** | ✅ |
 | `EA2_etl_batch/09_modelo_estrella_y_dashboard.ipynb` | 2.3, 2.6 · IL2.3, IL2.4 | Taxis NYC (TLC, público): descarga con caché, reglas de calidad, modelo estrella (grano, dimensión de rol múltiple, integridad referencial), capa gold, dashboard Plotly de 4 gráficos y guía para Looker Studio/BigQuery. Motor: DuckDB | ✅ (muestra) |
 | `EA3_tiempo_real/08_api_kafka_delta.ipynb` | 3.1, 3.2 · IL3.1, IL3.2 | REST vs WebSocket, *polling* a la API pública del USGS, productor a Kafka con clave (si hay Kafka) o "topic" de archivos, Structured Streaming con watermark + `dropDuplicatesWithinWatermark` + `foreachBatch`/`MERGE` a Delta, prueba de reenvío idempotente | ✅ (muestra, sin Kafka) |
@@ -221,7 +222,7 @@ descargas, por defecto `/home/jovyan/work/cache/tlc`), `KAFKA_BOOTSTRAP` (ya exi
 | IL1.1 Qué es Big Data y su contexto | parcial | **completo** | `EA1-00`, tema 01 |
 | IL1.2 Herramientas del ámbito | parcial | **completo** | `EA1-00` (GCP ↔ repo, medición), `EA1-01..03`, `DEMO`, tema 08 |
 | IL1.3 Gobierno y ciclo de vida | **nada** | **completo** | `EA1-05`, tema 09 |
-| IL1.4 Arquitecturas | parcial | parcial | `EA1-04`, plantilla del caso. Falta: casos de arquitectura propios con matriz de decisión |
+| IL1.4 Arquitecturas | parcial | **completo** | `EA1-04`, `EA1-06` (arquitecturas de referencia, matriz de decisión, tres casos propios), tema 11, plantilla del caso |
 | IL2.1 Cargas batch | completo | completo | `EA2-01`, `EA2-08`, `EA2-09` (Parquet remoto con caché) |
 | IL2.2 Almacenar para limpiar y transformar | completo | completo | `EA2-02`, `EA2-07`, `EA2-08` |
 | IL2.3 Limpieza, transformación y almacenamiento | parcial | **completo** | `EA2-03..05`, `EA2-07`, `EA2-08` (controles), `EA2-09` (modelo estrella) |
@@ -236,8 +237,8 @@ descargas, por defecto `/home/jovyan/work/cache/tlc`), `KAFKA_BOOTSTRAP` (ya exi
   publica imágenes Docker ni binarios de la edición comunitaria (habría que compilarla o depender de una reconstrucción
   de terceros; ver el README de <https://github.com/minio/minio>) y agregaría otro servicio al perfil; dbt agregaría dependencias al lock. Las capas bronze/silver/gold ya se practican sobre Delta en
   `EA1-05` y `EA2-08`.
-- Orquestador real (Airflow/Dagster), casos de arquitectura propios para IL1.4 y datos semiestructurados/JDBC
-  (propuestas 9, 12 y 13 de la revisión).
+- Orquestador real (Airflow/Dagster) y datos semiestructurados/JDBC (propuestas 9 y 13 de la revisión). Los casos de arquitectura
+  propios para IL1.4 (propuesta 12) se agregaron después en `EA1-06`.
 - Notebooks `extras/actividad_{netflix,cartas_magic,avistamientos}`: no se reformularon.
 - `docs/superpowers/` (planes y especificaciones fechados) conserva `bigdata2026` y rutas antiguas: son registro histórico.
 - Kafka real en `EA3-08`: el camino con Kafka está escrito pero en esta pasada solo se ejecutó el camino sin Kafka

@@ -16,6 +16,7 @@ que es la fuente que conviene leer (y la que se mantiene al día).
 | 08 | [Cloud computing para datos (GCP, AWS, Azure)](08_cloud_para_datos.md) | IL1.2, IL1.4 | `DEMO_servicios_vs_nube`, `EA1/04` |
 | 09 | [Gobierno de datos y ciclo de vida](09_gobierno_y_ciclo_de_vida.md) | IL1.3 | `EA1/05_gobierno_y_ciclo_de_vida` |
 | 10 | [Visualización y paneles de control](10_visualizacion_y_paneles.md) | IL2.4, IL3.3 | `EA2/06`, `EA2/09`, `EA3/04`, `EA3/07` |
+| 11 | [Casos de arquitectura y matriz de decisión](11_casos_de_arquitectura.md) | IL1.4 | `EA1/04`, `EA1/06_casos_de_arquitectura` |
 
 > Los PDF de terceros que antes estaban en esta carpeta se retiraron por derechos de autor.
 > Si un tema necesita más profundidad, el camino es la documentación oficial enlazada en cada apunte.
