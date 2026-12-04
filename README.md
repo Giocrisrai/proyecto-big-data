@@ -70,7 +70,7 @@ proyecto-big-data/
 │   ├── EA2_etl_batch/              # Experiencia de Aprendizaje 2
 │   ├── EA3_tiempo_real/            # Experiencia de Aprendizaje 3
 │   └── extras/                     # Actividades complementarias
-├── datos/                          # Datasets de ejemplo
+├── datos/                          # Datasets de ejemplo (origen y licencias en datos/README.md)
 │   ├── flights.csv
 │   ├── sales.csv
 │   ├── stores.csv
@@ -96,7 +96,7 @@ proyecto-big-data/
 │   ├── reset_entorno.sh            # Reset del entorno (Linux/Mac)
 │   └── reset_entorno.bat           # Reset del entorno (Windows)
 ├── docs/
-│   ├── temas/                      # Material teorico (PDFs)
+│   ├── temas/                      # Apuntes propios por tema (Markdown)
 │   ├── guias/                      # Guias adicionales
 │   └── referencias/                # Mapeo de labs Google Skills Boost
 ├── README.md                       # Este archivo
@@ -300,29 +300,30 @@ También puedes seguir el notebook `notebooks/EA3_tiempo_real/07_observabilidad_
 
 ## Material Teorico
 
-Los PDFs del curso se encuentran en `docs/temas/`:
+Apuntes propios por tema en [`docs/temas/`](docs/temas/README.md), cada uno con enlaces a la
+documentacion oficial y abierta (Spark, Kafka, Delta Lake, Google Cloud, etc.):
 
-| Tema | Archivo |
-|------|---------|
-| Presentacion de la asignatura | `Presentación de la asignatura.pdf` |
-| Tema 1 | Introduccion a las tecnologias Big Data |
-| Tema 2 | HDFS y MapReduce |
-| Tema 3 | Spark I |
-| Tema 4 | Spark II |
-| Tema 5 | Spark III |
-| Tema 6 | Apache Kafka |
-| Tema 7 | Hive e Impala |
-| Tema 8 | Cloud Computing - Conceptos generales |
-| Tema 9 | Cloud Computing - Microsoft Azure |
-| Tema 10 | Cloud Computing - AWS |
-| Tema 11 | Cloud Computing - Google Cloud Platform |
+| # | Tema |
+|---|------|
+| 01 | [Que es Big Data](docs/temas/01_que_es_big_data.md) |
+| 02 | [Almacenamiento distribuido: HDFS, MapReduce y objetos](docs/temas/02_almacenamiento_distribuido.md) |
+| 03 | [Apache Spark: arquitectura y DataFrames](docs/temas/03_apache_spark.md) |
+| 04 | [Spark SQL, modelado dimensional y MLlib](docs/temas/04_spark_sql_modelado_mllib.md) |
+| 05 | [Apache Kafka](docs/temas/05_apache_kafka.md) |
+| 06 | [Spark Structured Streaming](docs/temas/06_structured_streaming.md) |
+| 07 | [Tablas, catalogos y lakehouse](docs/temas/07_tablas_y_lakehouse.md) |
+| 08 | [Cloud computing para datos](docs/temas/08_cloud_para_datos.md) |
+| 09 | [Gobierno de datos y ciclo de vida](docs/temas/09_gobierno_y_ciclo_de_vida.md) |
+| 10 | [Visualizacion y paneles de control](docs/temas/10_visualizacion_y_paneles.md) |
 
 Guias adicionales en `docs/guias/`:
 
-- `despliegue_cluster_gcp.pdf` - Guia de despliegue de cluster en Google Cloud Platform
-- `guia_visualizacion.pdf` - Guia de visualizacion de datos
-- `uv_gestor_paquetes.md` - [Guia de uv](docs/guias/uv_gestor_paquetes.md): gestor de paquetes Python ultrarapido (Astral)
-- `generacion_datos_sinteticos.md` - [Guia de datos sinteticos](docs/guias/generacion_datos_sinteticos.md): como simular datos batch (archivos) y streaming (Kafka)
+- [`guia_visualizacion.pdf`](docs/guias/guia_visualizacion.pdf) - *Guia de visualizacion de datos*, Generalitat de Cataluna (2019), licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- [`uv_gestor_paquetes.md`](docs/guias/uv_gestor_paquetes.md) - gestor de paquetes Python ultrarapido (Astral)
+- [`generacion_datos_sinteticos.md`](docs/guias/generacion_datos_sinteticos.md) - como simular datos batch (archivos) y streaming (Kafka)
+- Para desplegar Spark en Google Cloud, la referencia es la documentacion oficial de [Dataproc](https://cloud.google.com/dataproc/docs/quickstarts) y los labs de [`docs/referencias/labs_google_skillsboost.md`](docs/referencias/labs_google_skillsboost.md)
+
+El origen y la licencia de cada dataset estan en [`datos/README.md`](datos/README.md).
 
 ---
 
