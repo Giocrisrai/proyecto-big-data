@@ -152,9 +152,9 @@ Ordenadas por valor/esfuerzo. Esfuerzo: **S** ≤ 1 día · **M** 2-4 días · *
 |---|---|---|---|---|
 | 1 | **ANSI SQL en Spark 4** | 1 celda en `EA2-02` (limpieza): `CAST('abc' AS INT)` falla con ANSI; `try_cast` / `try_divide` como forma correcta. Es el cambio de comportamiento más visible de Spark 4 | S | Hoy los notebooks no lo tocan |
 | 2 | **Structured Streaming + Kafka KRaft, versión moderna** | En `EA3-03`: checkpoint explícito, `foreachBatch` idempotente escribiendo a **Delta** (en vez de Parquet suelto), y mostrar `transformWithState` (API de estado de Spark 4) en un ejemplo de sesiones | M | Base ya existe; Delta ya está en el entorno |
-| 3 | **Calidad de datos** | Contratos/validaciones sobre los datos sucios que ya genera `--calidad baja` (`iot_dirty_500.jsonl`): reglas con expectativas en SQL + Delta `CHECK constraints`; alternativa en Python: `pandera` (soporta pandas/Polars/PySpark) | S-M | Encaja en EA2-02 y EA3-05 |
+| 3 | **Calidad de datos** ✅ en parte (§7: `EA1-05`, `EA2-08`) | Contratos/validaciones sobre los datos sucios que ya genera `--calidad baja` (`iot_dirty_500.jsonl`): reglas con expectativas en SQL + Delta `CHECK constraints`; alternativa en Python: `pandera` (soporta pandas/Polars/PySpark) | S-M | Encaja en EA2-02 y EA3-05 |
 | 4 | **Spark Connect** | Levantar `start-connect-server.sh` en el contenedor y conectar desde el host con `SparkSession.builder.remote("sc://localhost:15002")` (cliente liviano `pyspark-client` en PyPI). Explica la arquitectura cliente-servidor de Databricks/Dataproc Serverless y por qué los RDD no existen ahí | M | Requiere exponer el puerto 15002 y un notebook nuevo |
-| 5 | **Orquestación** | Un DAG mínimo (ingesta → limpieza → Delta → agregado) con **Airflow 3** o **Dagster**, o algo más liviano como `prefect`. Alternativa sin servicio: Spark Declarative Pipelines (incluidas en Spark 4.1, CLI `spark-pipelines`) [release 4.1.0](https://spark.apache.org/releases/spark-release-4.1.0.html) | M-L | Agrega un servicio pesado al compose; evaluar si cabe en 8 GB |
+| 5 | **Orquestación** (🟡 §7: `EA2-08` deja el pipeline listo para orquestar; sin servicio) | Un DAG mínimo (ingesta → limpieza → Delta → agregado) con **Airflow 3** o **Dagster**, o algo más liviano como `prefect`. Alternativa sin servicio: Spark Declarative Pipelines (incluidas en Spark 4.1, CLI `spark-pipelines`) [release 4.1.0](https://spark.apache.org/releases/spark-release-4.1.0.html) | M-L | Agrega un servicio pesado al compose; evaluar si cabe en 8 GB |
 | 6 | **Iceberg** | Notebook gemelo de `EA2-07` con Iceberg + catálogo REST (o `pyiceberg` + DuckDB sin Spark). Hoy obligaría a bajar a Spark 4.1 o a usarlo fuera de Spark | M | Esperar `iceberg-spark-runtime-4.2` |
 | 7 | **Subir a Spark 4.3** | Real-Time Mode con estado (~100 ms), REST de Spark Connect, Auto CDC (SCD2) | S (cuando Delta lo soporte) | Bloqueado por Delta |
 | 8 | **Ejecutar notebooks dentro de la imagen en CI** | Job adicional que construye `docker/jupyter-spark` y corre `pytest -m notebooks` adentro (idéntico a lo que usan los alumnos) | S | +5-8 min de CI |
@@ -169,4 +169,94 @@ Ordenadas por valor/esfuerzo. Esfuerzo: **S** ≤ 1 día · **M** 2-4 días · *
 3. **Repo privado vs público**: el README aún dice a los alumnos que hagan *fork* y sincronicen con `Giocrisrai/proyecto-big-data` (público). ¿El repo de 2027-1 será este privado (y cómo accederán los alumnos) o se publicará una copia?
 4. El README menciona una rama **`soluciones`** que no existe en `origin` (este repo). ¿Se migrará?
 5. ~~`JUPYTER_TOKEN`/`GRAFANA_PASSWORD` por defecto~~ **Resuelto:** pasan a `bigdata2027` (`.env.example`, `docker-compose.yml`, README, guía). Quien ya tenga un `.env` copiado conserva su valor anterior hasta volver a copiarlo.
-6. Los PDF de `docs/temas/` (Tema 6 Kafka, Tema 7 Hive) probablemente mencionan ZooKeeper y Hive como estado del arte; no se editaron.
+6. ~~Los PDF de `docs/temas/`~~ **Resuelto** (§7): se retiraron (eran material de terceros) y se reemplazaron por apuntes propios que ya hablan de KRaft y de formatos de tabla abiertos.
+
+---
+
+## 7. Alineación con el programa del curso (dic-2026, segunda pasada)
+
+Se contrastó el repositorio con el programa oficial de la asignatura (resultados de aprendizaje, indicadores de logro,
+actividades y plan semanal). **No se copió** texto, láminas, enunciados, pautas ni rúbricas institucionales: solo se
+usaron la numeración de actividades, los códigos de indicadores (IL) y el orden semanal para etiquetar el material propio.
+
+### 7.1 Derechos de autor
+
+| Qué | Acción |
+|---|---|
+| 12 PDF de `docs/temas/` (diapositivas de otra universidad) | Retirados. Reemplazo: 10 apuntes propios en Markdown (`docs/temas/01..10`) que enlazan documentación oficial y abierta |
+| `docs/guias/despliegue_cluster_gcp.pdf` (plantilla de actividad de otra universidad) | Retirado; el README remite a la guía oficial de Dataproc y a los labs de Skills Boost |
+| `docs/guias/guia_visualizacion.pdf` (Generalitat de Cataluña, 2019) | Se mantiene: licencia **CC BY 4.0** (verificada en el propio PDF); atribución en README y tema 10 |
+| Datasets | Origen y licencia en `datos/README.md`. Netflix: CC0 (verificado). **Magic** (© autores originales) y **Walmart** (reglas de competencia de Kaggle): uso interno, no publicar. OVNI: licencia no verificada |
+| Historial de git | Los PDF siguen en commits anteriores. Si el repositorio se hará público, hay que reescribir el historial (`git filter-repo`) o publicar una copia sin historia. **No se hizo** (requiere *force push*) |
+
+### 7.2 Numeración de actividades
+
+Las cabeceras decían "Actividad 1.1 Intro a Spark", "2.7 Delta", "3.1b"… y no coincidían con el programa
+(1.1 Big Data, 1.2 Ecosistema, 1.3 Gobierno, 1.4 Arquitecturas, 2.5 Data Lake…). **Se cambiaron las cabeceras, no los
+nombres de archivo** (los forks de alumnos y enlaces siguen funcionando). Cada notebook dice ahora
+"EAx · Notebook NN" y una línea **"Programa del curso: actividad · IL · semana"**. El mapa completo y la tabla
+"antes → ahora" están en el README. Una prueba (`tests/test_estructura_notebooks.py`) exige esa línea.
+
+### 7.3 Material nuevo
+
+| Archivo | Actividad / IL | Qué cubre | En CI |
+|---|---|---|---|
+| `EA1_fundamentos/00_que_es_big_data.ipynb` | 1.1 · IL1.1, IL1.2 | 5V con casos propios, árbol "¿necesito Big Data?", batch vs streaming ejecutable, tabla GCP ↔ repo, misma consulta en pandas/DuckDB/Spark en 3 tamaños | ✅ |
+| `EA1_fundamentos/05_gobierno_y_ciclo_de_vida.ipynb` | 1.3 · IL1.3 | Catálogo (`COMMENT`, `TBLPROPERTIES`, `DESCRIBE DETAIL`), calidad (`CHECK`, cuarentena), seudonimización y vista sin datos personales, registro de linaje, *time travel* para reproducir un reporte, retención (`DELETE` + `VACUUM`), supresión de un titular verificada leyendo los Parquet | ✅ |
+| `EA2_etl_batch/08_pipeline_idempotente.ipynb` | 2.1-2.5 · IL2.1-2.3 | Esquema explícito + registros corruptos, cuarentena, `dropDuplicates` + `MERGE`, `replaceWhere` por fecha, tabla `control_ejecuciones` (OK/OMITIDA/ERROR), pendientes, **pruebas de re-ejecución con `assert`** | ✅ |
+| `EA2_etl_batch/09_modelo_estrella_y_dashboard.ipynb` | 2.3, 2.6 · IL2.3, IL2.4 | Taxis NYC (TLC, público): descarga con caché, reglas de calidad, modelo estrella (grano, dimensión de rol múltiple, integridad referencial), capa gold, dashboard Plotly de 4 gráficos y guía para Looker Studio/BigQuery. Motor: DuckDB | ✅ (muestra) |
+| `EA3_tiempo_real/08_api_kafka_delta.ipynb` | 3.1, 3.2 · IL3.1, IL3.2 | REST vs WebSocket, *polling* a la API pública del USGS, productor a Kafka con clave (si hay Kafka) o "topic" de archivos, Structured Streaming con watermark + `dropDuplicatesWithinWatermark` + `foreachBatch`/`MERGE` a Delta, prueba de reenvío idempotente | ✅ (muestra, sin Kafka) |
+| `proyecto/caso_semestral_plantilla.ipynb` + `docs/caso_semestral_plantilla.md` | transversal | Plantilla propia de caso semestral en 3 entregas + integración (diseño, pipeline batch con controles y panel, tiempo real), estructura de informe, lista de autoevaluación | ✅ |
+| `docs/temas/*.md` | todas | Apuntes propios por tema | — |
+| `datos/api/`, `datos/tlc/` | — | Muestras pequeñas (<150 KB) para trabajar sin red y para CI | — |
+| `tests/test_estructura_notebooks.py` | — | Todo notebook está en CI o declarado como "requiere servicios"; cabecera con actividad; notebooks nuevos sin salidas; muestras presentes | ✅ |
+
+Variables nuevas: `BIGDATA_OFFLINE=1` (usar muestras; la prueba de notebooks la fija), `BIGDATA_CACHE` (carpeta de
+descargas, por defecto `/home/jovyan/work/cache/tlc`), `KAFKA_BOOTSTRAP` (ya existía en el generador).
+
+### 7.4 Cobertura por indicador después de los cambios
+
+| IL | Antes | Ahora | Material |
+|---|---|---|---|
+| IL1.1 Qué es Big Data y su contexto | parcial | **completo** | `EA1-00`, tema 01 |
+| IL1.2 Herramientas del ámbito | parcial | **completo** | `EA1-00` (GCP ↔ repo, medición), `EA1-01..03`, `DEMO`, tema 08 |
+| IL1.3 Gobierno y ciclo de vida | **nada** | **completo** | `EA1-05`, tema 09 |
+| IL1.4 Arquitecturas | parcial | parcial | `EA1-04`, plantilla del caso. Falta: casos de arquitectura propios con matriz de decisión |
+| IL2.1 Cargas batch | completo | completo | `EA2-01`, `EA2-08`, `EA2-09` (Parquet remoto con caché) |
+| IL2.2 Almacenar para limpiar y transformar | completo | completo | `EA2-02`, `EA2-07`, `EA2-08` |
+| IL2.3 Limpieza, transformación y almacenamiento | parcial | **completo** | `EA2-03..05`, `EA2-07`, `EA2-08` (controles), `EA2-09` (modelo estrella) |
+| IL2.4 Gráficos con *insights* | completo | completo | `EA2-06`, `EA2-09` (dashboard de 4 gráficos + Looker Studio) |
+| IL3.1 Ingesta en tiempo real con APIs | parcial | **completo** | `EA3-01`, `EA3-02`, `EA3-08` (API REST real → Kafka) |
+| IL3.2 Limpieza y almacenamiento en streaming | completo (dedupe parcial) | completo | `EA3-03`, `EA3-06`, `EA3-08` (watermark, dedupe, `MERGE` en Delta) |
+| IL3.3 Panel para decidir | completo | completo | `EA3-04`, `EA3-07` |
+
+### 7.5 No hecho en esta pasada
+
+- **MinIO / capas medallion en almacenamiento de objetos** y **dbt-duckdb** (opcionales): no se agregaron. Desde oct-2025 MinIO ya no
+  publica imágenes Docker ni binarios de la edición comunitaria (habría que compilarla o depender de una reconstrucción
+  de terceros; ver el README de <https://github.com/minio/minio>) y agregaría otro servicio al perfil; dbt agregaría dependencias al lock. Las capas bronze/silver/gold ya se practican sobre Delta en
+  `EA1-05` y `EA2-08`.
+- Orquestador real (Airflow/Dagster), casos de arquitectura propios para IL1.4 y datos semiestructurados/JDBC
+  (propuestas 9, 12 y 13 de la revisión).
+- Notebooks `extras/actividad_{netflix,cartas_magic,avistamientos}`: no se reformularon.
+- `docs/superpowers/` (planes y especificaciones fechados) conserva `bigdata2026` y rutas antiguas: son registro histórico.
+- Kafka real en `EA3-08`: el camino con Kafka está escrito pero en esta pasada solo se ejecutó el camino sin Kafka
+  (no se levantó el perfil completo para cuidar la RAM del equipo).
+
+### 7.6 Verificación de esta pasada (4-dic-2026, MacBook M1 + OrbStack)
+
+| Qué | Cómo | Resultado |
+|---|---|---|
+| Lint | `uv run ruff check .` | ✅ sin hallazgos |
+| Lock | `uv lock --check` | ✅ (no se agregaron dependencias) |
+| Pruebas rápidas en macOS | `uv run pytest -q` | ✅ 47 pasan, 27 omitidas (los notebooks necesitan Java 17+ y las rutas del contenedor) |
+| Suite completa **dentro de la imagen del curso** (un solo contenedor, `--memory=5g`) | `pytest tests/` con `BIGDATA_OFFLINE=1` | ✅ **74/74** en 11 min 38 s: 27 notebooks (6 nuevos), estructura y scripts |
+| Notebooks nuevos **con red** | ejecución individual en la imagen | ✅ `EA2-09` con el mes completo de la TLC (2 964 624 viajes, 10 s); `EA3-08` con la API del USGS en vivo (sin Kafka) |
+
+Tiempos más largos de la suite: `EA1-05` 189 s (varias reescrituras Delta y `VACUUM`), `EA2-08` 102 s, `EA2-07` 57 s.
+
+**Cuelgue de `EA3-04` y cambio en la prueba:** en dos corridas completas, `nbclient` quedó esperando indefinidamente
+en `EA3-04` (widgets) tras ~20 notebooks en el mismo proceso, aunque el notebook pasa solo en 2-4 s y también pasa
+después de `EA3-02` o `EA2-09` en la misma sesión. `tests/test_notebooks.py` ahora ejecuta cada notebook en un
+subproceso con límite de 20 minutos: aísla el estado entre kernels y, si vuelve a ocurrir, la prueba falla con el
+error en vez de bloquear el CI. Con ese cambio la suite completa pasó a la primera.

@@ -69,7 +69,8 @@ proyecto-big-data/
 │   ├── EA1_fundamentos/            # Experiencia de Aprendizaje 1
 │   ├── EA2_etl_batch/              # Experiencia de Aprendizaje 2
 │   ├── EA3_tiempo_real/            # Experiencia de Aprendizaje 3
-│   └── extras/                     # Actividades complementarias
+│   ├── extras/                     # Actividades complementarias
+│   └── proyecto/                   # Cuaderno del caso semestral
 ├── datos/                          # Datasets de ejemplo (origen y licencias en datos/README.md)
 │   ├── flights.csv
 │   ├── sales.csv
@@ -77,6 +78,8 @@ proyecto-big-data/
 │   ├── netflix_titles.csv
 │   ├── ufo_sightings.xlsx
 │   ├── cartas_magic.csv
+│   ├── api/                        # Muestra grabada de la API de sismos (USGS)
+│   ├── tlc/                        # Muestra de taxis NYC + tabla de zonas
 │   └── streaming/                  # Datos generados para streaming
 │       ├── transacciones_1000.jsonl
 │       ├── logs_1000.jsonl
@@ -97,6 +100,7 @@ proyecto-big-data/
 │   └── reset_entorno.bat           # Reset del entorno (Windows)
 ├── docs/
 │   ├── temas/                      # Apuntes propios por tema (Markdown)
+│   ├── caso_semestral_plantilla.md # Guia del caso semestral
 │   ├── guias/                      # Guias adicionales
 │   └── referencias/                # Mapeo de labs Google Skills Boost
 ├── README.md                       # Este archivo
@@ -105,69 +109,66 @@ proyecto-big-data/
 
 ---
 
-## Guia por Experiencia de Aprendizaje
+## Mapa del curso (EA, actividad, indicador, notebook y semana)
 
-### Demo guiada: servicios locales vs nube (recomendado para empezar)
+Las cabeceras de cada notebook dicen a que **actividad del programa** corresponde. Los archivos conservan su
+nombre historico (para no romper forks ni enlaces); esta tabla es la correspondencia oficial.
+Perfil: **B** = `basico`, **C** = `completo` (Kafka/Grafana). Las semanas siguen el plan de 18 semanas;
+las semanas 5, 12, 17 y 18 son de evaluacion.
 
-El notebook `notebooks/DEMO_servicios_vs_nube.ipynb` recorre los 4 servicios del
-entorno (Spark, Kafka, Spark Structured Streaming y Hive) *funcionando*, y conecta
-cada uno con su equivalente gestionado en la nube (Dataproc, Pub/Sub, Dataflow,
-Glue/BigQuery, etc.). Ideal para la primera clase, para que los alumnos entiendan
-qué hace cada pieza y el paralelo con AWS/Azure/GCP. Requiere el perfil `completo`.
+### EA1: Conociendo Big Data (semanas 1 a 5)
 
-### EA1: Fundamentos de Big Data (perfil `basico`)
+| Sem | Actividad del programa | IL | Notebook | Perfil |
+|---|---|---|---|---|
+| 1 | 1.1 Hablemos de Big Data | IL1.1 | `EA1_fundamentos/00_que_es_big_data.ipynb` (nuevo) | B |
+| 2 | 1.2 Ecosistema on-premise y cloud | IL1.2 | `EA1_fundamentos/01_introduccion_spark.ipynb` | B |
+| 2 | 1.2 (complementario) | IL1.2 | `EA1_fundamentos/02_rdds_basico.ipynb`, `03_dataframes_intro.ipynb` | B |
+| 2 | 1.2 (demo de servicios) | IL1.2 | `DEMO_servicios_vs_nube.ipynb` | C |
+| 3 | 1.3 Gobierno de datos y ciclo de vida | IL1.3 | `EA1_fundamentos/05_gobierno_y_ciclo_de_vida.ipynb` (nuevo) | B |
+| 4 | 1.4 Arquitecturas para Big Data | IL1.4 | `EA1_fundamentos/04_arquitecturas_bigdata.ipynb` | B |
+| 3-5 | Caso semestral, entrega 1 (diseno) | IL1.1-1.4 | `proyecto/caso_semestral_plantilla.ipynb` + [guia](docs/caso_semestral_plantilla.md) | B |
 
-| # | Notebook | Descripcion |
-|---|----------|-------------|
-| 01 | `introduccion_spark.ipynb` | Primeros pasos con Apache Spark y PySpark |
-| 02 | `rdds_basico.ipynb` | Resilient Distributed Datasets (RDDs) |
-| 03 | `dataframes_intro.ipynb` | Introduccion a DataFrames de Spark |
-| 04 | `arquitecturas_bigdata.ipynb` | Arquitecturas Lambda, Kappa y componentes |
+### EA2: Plataforma ETL para datos estructurados y no estructurados (semanas 6 a 12)
 
-```bash
-# Perfil necesario
-docker compose --profile basico up -d
-```
+| Sem | Actividad del programa | IL | Notebook | Perfil |
+|---|---|---|---|---|
+| 6 | 2.1 Ingesta estructurada y no estructurada | IL2.1 | `EA2_etl_batch/01_ingesta_datos.ipynb` | B |
+| 7 | 2.2 Transformacion de datos | IL2.2 | `EA2_etl_batch/02_transformacion_limpieza.ipynb` | B |
+| 8 | 2.3 Data Warehouse | IL2.3 | `EA2_etl_batch/03_spark_sql.ipynb`, `04_hive_metastore.ipynb` | B |
+| 8 | 2.3 Data Warehouse: modelo estrella | IL2.3 | `EA2_etl_batch/09_modelo_estrella_y_dashboard.ipynb` (nuevo, secciones 1-4) | B |
+| 9 | 2.4 Aprendizaje automatico | IL2.3 | `EA2_etl_batch/05_machine_learning_spark.ipynb` | B |
+| 10 | 2.5 Data Lake | IL2.3 | `EA2_etl_batch/07_lakehouse_delta.ipynb` | B |
+| 10 | 2.1-2.5 Pipeline con controles | IL2.1-2.3 | `EA2_etl_batch/08_pipeline_idempotente.ipynb` (nuevo) | B |
+| 11 | 2.6 Visualizacion de datos | IL2.4 | `EA2_etl_batch/06_visualizacion_datos.ipynb`, `09_...` (secciones 5-7, dashboard de 4 graficos) | B |
+| 8-12 | Caso semestral, entrega 2 (batch) | IL2.1-2.4 | `proyecto/caso_semestral_plantilla.ipynb` | B |
 
-### EA2: ETL y Procesamiento Batch (perfil `basico`)
+### EA3: Analitica en tiempo real (semanas 13 a 17)
 
-| # | Notebook | Descripcion | Perfil |
-|---|----------|-------------|--------|
-| 01 | `ingesta_datos.ipynb` | Carga de datos desde diversas fuentes | basico |
-| 02 | `transformacion_limpieza.ipynb` | Limpieza y transformacion de datos | basico |
-| 03 | `spark_sql.ipynb` | Consultas SQL sobre DataFrames | basico |
-| 04 | `hive_metastore.ipynb` | Hive Metastore (embebido) y tablas persistentes | basico |
-| 05 | `machine_learning_spark.ipynb` | Machine Learning con Spark MLlib | basico |
-| 06 | `visualizacion_datos.ipynb` | Visualizacion con Matplotlib, Seaborn y Plotly | basico |
-| 07 | `lakehouse_delta.ipynb` | Lakehouse con Delta Lake: ACID, MERGE, time travel | basico |
+| Sem | Actividad del programa | IL | Notebook | Perfil |
+|---|---|---|---|---|
+| 13 | 3.1 Ingesta en tiempo real | IL3.1 | `EA3_tiempo_real/01_kafka_introduccion.ipynb` | C |
+| 13 | 3.1 | IL3.1 | `EA3_tiempo_real/02_ingesta_tiempo_real.ipynb`, `05_streaming_sin_kafka.ipynb` | B |
+| 13-14 | 3.1 + 3.2 API REST -> Kafka -> Delta sin duplicados | IL3.1, IL3.2 | `EA3_tiempo_real/08_api_kafka_delta.ipynb` (nuevo) | B (C opcional) |
+| 14 | 3.2 Procesamiento y almacenamiento en tiempo real | IL3.2 | `EA3_tiempo_real/03_spark_structured_streaming.ipynb` | C |
+| 14 | 3.2 | IL3.2 | `EA3_tiempo_real/06_watermarks_y_windows.ipynb` | B |
+| 15 | 3.3 Visualizacion y paneles de control | IL3.3 | `EA3_tiempo_real/04_dashboard_tiempo_real.ipynb` | B |
+| 15-16 | 3.3 + 3.4 Sistema extremo a extremo | IL3.1-3.3 | `EA3_tiempo_real/07_observabilidad_grafana.ipynb` + `scripts/iniciar_dashboard_vivo.*` | C |
+| 14-17 | Caso semestral, entrega 3 (tiempo real) | IL3.1-3.3 | `proyecto/caso_semestral_plantilla.ipynb` | B |
 
-```bash
-# Todos los notebooks de EA2 corren con el perfil basico
-# (el notebook 04 usa el metastore Hive embebido de Spark, no requiere el servicio externo)
-docker compose --profile basico up -d
-```
+### Antes: numeracion vieja -> actividad del programa
 
-### EA3: Procesamiento en Tiempo Real (perfil `completo`)
+| Cabecera anterior | Ahora | Actividad del programa |
+|---|---|---|
+| EA1 Actividad 1.1 Introduccion a Spark | EA1 · Notebook 01 | 1.2 Ecosistema |
+| EA1 Actividad 1.2 RDDs | EA1 · Notebook 02 | 1.2 Ecosistema (complementario) |
+| EA1 Actividad 1.3 DataFrames | EA1 · Notebook 03 | 1.2 Ecosistema (complementario) |
+| EA1 Actividad 1.4 Arquitecturas | EA1 · Notebook 04 | 1.4 Arquitecturas |
+| EA2 Actividad 2.3b Hive | EA2 · Notebook 04 | 2.3 Data Warehouse (complementario) |
+| EA2 Actividad 2.7 Delta | EA2 · Notebook 07 | 2.5 Data Lake |
+| EA3 Actividad 3.1b / 3.1c | EA3 · Notebooks 02 / 05 | 3.1 Ingesta en tiempo real |
+| EA3 Actividad 3.2b | EA3 · Notebook 06 | 3.2 Procesamiento en tiempo real |
 
-| # | Notebook | Descripcion | Perfil |
-|---|----------|-------------|--------|
-| 01 | `kafka_introduccion.ipynb` | Introduccion a Apache Kafka | completo |
-| 02 | `ingesta_tiempo_real.ipynb` | Ingesta de datos en tiempo real con Kafka | completo |
-| 03 | `spark_structured_streaming.ipynb` | Spark Structured Streaming | completo |
-| 04 | `dashboard_tiempo_real.ipynb` | Dashboard interactivo con ipywidgets | **basico** |
-| 05 | `streaming_sin_kafka.ipynb` | Streaming offline desde JSONL (sin Kafka) | **basico** |
-| 06 | `watermarks_y_windows.ipynb` | Watermarks y ventanas (explicacion visual) | **basico** |
-| 07 | `observabilidad_grafana.ipynb` | Observabilidad con Grafana + simil cloud | completo |
-
-```bash
-# Para notebooks 01-03 y 07 (con Kafka / Grafana)
-docker compose --profile completo up -d
-
-# Para notebooks 04-06 (sin Kafka)
-docker compose --profile basico up -d
-```
-
-### Actividades Extras
+### Actividades Extras (perfil basico)
 
 | Notebook | Dataset | Descripcion |
 |----------|---------|-------------|
@@ -177,6 +178,16 @@ docker compose --profile basico up -d
 | `actividad_avistamientos.ipynb` | `ufo_sightings.xlsx` | Analisis de avistamientos OVNI |
 | `actividad_cartas_magic.ipynb` | `cartas_magic.csv` | Analisis de cartas Magic: The Gathering |
 | `escala_mediana_duckdb_polars.ipynb` | `sales.csv`, `stores.csv` | Misma consulta en pandas, Polars, DuckDB y Spark: cuando NO hace falta un cluster |
+
+> **Sin internet:** `EA2/09` (taxis NYC) y `EA3/08` (API de sismos) descargan datos publicos la primera vez y los
+> guardan en cache. Sin red, o con la variable `BIGDATA_OFFLINE=1`, usan las muestras pequenas de `datos/tlc/` y `datos/api/`.
+
+```bash
+# Perfil basico: todo lo marcado con B
+docker compose --profile basico up -d
+# Perfil completo: ademas Kafka, Hive, Postgres y Grafana (lo marcado con C)
+docker compose --profile completo up -d
+```
 
 ---
 
@@ -410,6 +421,10 @@ uv run ruff check .              # estilo
 uv run pytest -m "not notebooks" # pruebas de scripts (segundos, sin Java)
 uv run pytest -m notebooks       # ejecuta los notebooks sin servicios (requiere Java 17+ y rutas /home/jovyan)
 ```
+
+La prueba de notebooks fija `BIGDATA_OFFLINE=1`: `EA2/09` y `EA3/08` usan las muestras de `datos/tlc/` y `datos/api/`
+en vez de descargar. `tests/test_estructura_notebooks.py` (rapida, sin Java) exige que cada notebook nuevo este en
+la lista de CI o declarado como "requiere servicios", y que su cabecera indique la actividad del programa.
 
 GitHub Actions (`.github/workflows/ci.yml`) corre lo mismo en cada push y PR.
 Las versiones vigentes y el porque de cada cambio estan en
