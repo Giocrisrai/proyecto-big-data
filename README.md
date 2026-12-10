@@ -470,6 +470,12 @@ git fetch upstream
 git merge upstream/main
 ```
 
+## Licencias
+
+- Material (texto, notebooks, documentación): [CC BY-NC-SA 4.0](LICENSE).
+- Código (scripts y `tests/`): [MIT](LICENSE-CODE).
+- Datos: cada conjunto conserva su licencia original; ver [`docs/DATOS_Y_LICENCIAS.md`](docs/DATOS_Y_LICENCIAS.md).
+
 ---
 
 <p align="center">
