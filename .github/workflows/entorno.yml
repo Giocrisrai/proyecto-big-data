@@ -1,0 +1,53 @@
+name: Entorno Docker
+
+# Levanta el perfil completo y lo prueba de punta a punta. Corre también cada semana:
+# las imágenes base y las librerías cambian aunque nadie toque el repositorio.
+on:
+  push:
+    branches: [main]
+    paths: ["docker/**", "docker-compose.yml", "scripts/**", ".github/workflows/entorno.yml"]
+  pull_request:
+    paths: ["docker/**", "docker-compose.yml", "scripts/**", ".github/workflows/entorno.yml"]
+  schedule:
+    - cron: "41 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: entorno-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  completo:
+    name: Perfil completo (Kafka, Hive, Spark, Grafana)
+    if: github.repository == 'Giocrisrai/proyecto-big-data'   # no gastar minutos en los forks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Levantar como en la guía
+        run: |
+          cp .env.example .env
+          docker compose --profile completo up -d --build
+
+      - name: Probar cada servicio y el dashboard en vivo
+        run: ./scripts/probar_entorno.sh
+
+      - name: Los datos y los servicios sobreviven a un reinicio
+        run: |
+          contar() { docker exec bigdata-postgres psql -U hive -d analytics -tAc 'SELECT count(*) FROM ventas_agg'; }
+          antes=$(contar)
+          docker compose --profile completo down
+          docker compose --profile completo up -d
+          ./scripts/probar_entorno.sh
+          test "$(contar)" -gt "$antes"
+
+      - name: Estado y registros
+        if: failure()
+        run: |
+          docker compose --profile completo ps -a
+          docker compose --profile completo logs --no-color --tail=60
+          docker stats --no-stream

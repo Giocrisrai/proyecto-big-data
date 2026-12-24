@@ -371,8 +371,10 @@ docker compose --profile basico up -d
 # Verifica el uso de memoria
 docker stats
 
-# Ajusta la memoria del worker en .env
-SPARK_WORKER_MEMORY=1g
+# Libera memoria: cierra los notebooks que no uses y sus sesiones con spark.stop(),
+# y si no necesitas Kafka ni Hive, vuelve al perfil basico
+docker compose --profile completo down
+docker compose --profile basico up -d
 ```
 
 En Docker Desktop: Settings > Resources > Memory, asigna al menos **4 GB** para el perfil basico y **6 GB** para el completo.

@@ -250,28 +250,27 @@ El archivo `.env` contiene las siguientes variables que puedes ajustar segun tu 
 
 | Variable | Valor por defecto | Descripcion |
 |----------|-------------------|-------------|
-| `SPARK_WORKER_MEMORY` | `2g` | Memoria asignada al worker de Spark |
-| `SPARK_WORKER_CORES` | `2` | Nucleos de CPU para el worker de Spark |
-| `SPARK_MASTER_WEBUI_PORT` | `8080` | Puerto de la interfaz web del Spark Master |
-| `SPARK_WORKER_WEBUI_PORT` | `8081` | Puerto de la interfaz web del Spark Worker |
+| `SPARK_UI_PORT` | `4040` | Puerto de la interfaz web de Spark |
 | `JUPYTER_TOKEN` | `bigdata2027` | Token de acceso a JupyterLab |
 | `JUPYTER_PORT` | `8888` | Puerto de JupyterLab |
 | `KAFKA_PORT` | `9092` | Puerto del broker Kafka |
 | `POSTGRES_USER` | `hive` | Usuario de PostgreSQL (Hive Metastore) |
 | `POSTGRES_PASSWORD` | `hive_metastore` | Contrasena de PostgreSQL |
 | `POSTGRES_DB` | `metastore` | Base de datos de PostgreSQL |
+| `GRAFANA_PORT` | `3000` | Puerto de Grafana |
+| `GRAFANA_PASSWORD` | `bigdata2027` | Contrasena del usuario `admin` de Grafana |
 
 > **Tip:** Si el puerto 8888 esta en uso, cambia `JUPYTER_PORT` a otro valor (ej: `8889`).
 >
 > Los servicios solo se pueden abrir desde tu propio equipo (`127.0.0.1`): tienen claves de ejemplo conocidas, asi que no deben quedar visibles en la red.
 
-> **Tip:** Si tu equipo tiene poca RAM, reduce `SPARK_WORKER_MEMORY` a `1g`.
+> **Tip:** Si tu equipo tiene poca RAM, usa el perfil basico y deja abierto un solo notebook con Spark a la vez (cierra los otros con `spark.stop()`).
 
 ---
 
 ## 7. Paso 5: Levantar el perfil basico
 
-El perfil basico incluye JupyterLab, Spark Master y Spark Worker. Es suficiente para EA1, la mayor parte de EA2 y las actividades extras.
+El perfil basico levanta un solo contenedor con JupyterLab y Spark (modo local: Spark corre dentro de Jupyter, sin master ni workers aparte). Es suficiente para EA1, la mayor parte de EA2 y las actividades extras.
 
 ```bash
 docker compose --profile basico up -d
@@ -297,15 +296,12 @@ docker compose ps
 Deberias ver algo como:
 ```
 NAME                    STATUS
-bigdata-jupyter         Up
-bigdata-spark-master    Up
-bigdata-spark-worker    Up
+bigdata-jupyter         Up (healthy)
 ```
 
 Si algun servicio muestra `Restarting` o `Exit`, revisa los logs:
 ```bash
 docker compose logs jupyter-spark
-docker compose logs spark-master
 ```
 
 ---
@@ -326,13 +322,13 @@ Deberias ver la interfaz de JupyterLab con las carpetas `notebooks/`, `datos/` y
 
 ### 8.2 Verificar Spark UI
 
-Abre en otra pestana:
+La interfaz de Spark solo existe mientras hay una sesion abierta. Con un notebook que ya haya creado su `SparkSession`, abre en otra pestana:
 
 ```
-http://localhost:8080
+http://localhost:4040
 ```
 
-Deberias ver la interfaz web del Spark Master con al menos 1 worker registrado.
+Deberias ver los trabajos (*jobs*) que ejecuto ese notebook. Si no hay ninguna sesion activa, la pagina no carga: es normal.
 
 ### 8.3 Ejecutar el script de verificacion
 
@@ -427,14 +423,16 @@ El perfil completo incluye **Grafana**, **Prometheus**, **cAdvisor** y **kafka-e
 ### Verificar Kafka
 
 ```bash
-# Entrar al contenedor de Kafka
-docker exec -it bigdata-kafka bash
-
 # Listar topics (puede estar vacio al inicio)
-kafka-topics.sh --list --bootstrap-server localhost:29092
+docker exec bigdata-kafka /opt/kafka/bin/kafka-topics.sh --list --bootstrap-server localhost:29092
+```
 
-# Salir del contenedor
-exit
+### Probar todo de una vez (Linux, macOS o Git Bash)
+
+Con el perfil completo arriba, este script prueba cada servicio y el dashboard en vivo de punta a punta (tarda unos 3 minutos y no borra nada):
+
+```bash
+./scripts/probar_entorno.sh
 ```
 
 ---
