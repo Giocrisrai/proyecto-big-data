@@ -262,6 +262,8 @@ El archivo `.env` contiene las siguientes variables que puedes ajustar segun tu 
 | `POSTGRES_DB` | `metastore` | Base de datos de PostgreSQL |
 
 > **Tip:** Si el puerto 8888 esta en uso, cambia `JUPYTER_PORT` a otro valor (ej: `8889`).
+>
+> Los servicios solo se pueden abrir desde tu propio equipo (`127.0.0.1`): tienen claves de ejemplo conocidas, asi que no deben quedar visibles en la red.
 
 > **Tip:** Si tu equipo tiene poca RAM, reduce `SPARK_WORKER_MEMORY` a `1g`.
 

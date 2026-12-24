@@ -10,8 +10,9 @@ services:
     container_name: bigdata-jupyter
     profiles: ["basico", "completo"]
     ports:
-      - "${JUPYTER_PORT:-8888}:8888"
-      - "${SPARK_UI_PORT:-4040}:4040"
+      # 127.0.0.1: solo este equipo; sin eso Docker lo abre a toda la red local
+      - "127.0.0.1:${JUPYTER_PORT:-8888}:8888"
+      - "127.0.0.1:${SPARK_UI_PORT:-4040}:4040"
     environment:
       - JUPYTER_TOKEN=${JUPYTER_TOKEN:-bigdata2027}
       - JUPYTER_ENABLE_LAB=yes
@@ -47,7 +48,7 @@ services:
     container_name: bigdata-kafka
     profiles: ["completo"]
     ports:
-      - "${KAFKA_PORT:-9092}:9092"
+      - "127.0.0.1:${KAFKA_PORT:-9092}:9092"
     environment:
       - KAFKA_NODE_ID=1
       - KAFKA_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
@@ -90,7 +91,7 @@ services:
     container_name: bigdata-hive-metastore
     profiles: ["completo"]
     ports:
-      - "9083:9083"
+      - "127.0.0.1:9083:9083"
     environment:
       - SERVICE_NAME=metastore
       - DB_DRIVER=postgres
@@ -111,8 +112,8 @@ services:
     container_name: bigdata-hive-server
     profiles: ["completo"]
     ports:
-      - "10000:10000"
-      - "10002:10002"
+      - "127.0.0.1:10000:10000"
+      - "127.0.0.1:10002:10002"
     environment:
       - SERVICE_NAME=hiveserver2
       - HIVE_SERVER2_THRIFT_PORT=10000
@@ -134,7 +135,7 @@ services:
     container_name: bigdata-prometheus
     profiles: ["completo"]
     ports:
-      - "9090:9090"
+      - "127.0.0.1:9090:9090"
     volumes:
       - ./docker/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
       - prometheus-data:/prometheus
@@ -174,7 +175,7 @@ services:
     container_name: bigdata-grafana
     profiles: ["completo"]
     ports:
-      - "${GRAFANA_PORT:-3000}:3000"
+      - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
     environment:
       - GF_SECURITY_ADMIN_USER=admin
       - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-bigdata2027}

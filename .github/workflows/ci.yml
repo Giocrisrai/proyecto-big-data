@@ -26,6 +26,13 @@ jobs:
       - run: uv sync --locked
       - run: uv run ruff check .
       - run: uv run pytest -m "not notebooks"
+      - name: Los puertos se publican solo en este equipo (127.0.0.1)
+        run: |
+          for f in docker-compose.yml; do
+            docker compose -f "$f" --profile '*' config --format json |
+              jq -e '[.services[].ports[]? | select(.host_ip != "127.0.0.1")] == []' > /dev/null ||
+              { echo "::error::$f abre un puerto a toda la red"; exit 1; }
+          done
 
   notebooks:
     name: notebooks sin servicios
