@@ -1,0 +1,69 @@
+name: Video explicativo
+
+# Graba el entorno real en funcionamiento y publica el video en GitHub Pages.
+on:
+  push:
+    branches: [main]
+    paths: ["video/**", ".github/workflows/video.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  grabar:
+    if: github.repository == 'Giocrisrai/proyecto-big-data'   # no gastar minutos en los forks
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      CHROMIUM_PATH: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Herramientas
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-inter fonts-jetbrains-mono fonts-noto-color-emoji
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q playwright==1.60.0
+          mkdir grabacion site
+      - name: Levantar y probar el entorno
+        run: |
+          set -o pipefail
+          cp .env.example .env
+          docker compose --profile completo up -d --build
+          ./scripts/probar_entorno.sh | tee grabacion/pruebas.txt
+      - name: Grabar el dashboard en vivo
+        run: |
+          set -o pipefail
+          ./scripts/iniciar_dashboard_vivo.sh 900 5
+          "$RUNNER_TEMP/venv/bin/python" video/render.py grabar grabacion 2>&1 | tee video.log ||
+            { echo "::error::$(tail -n 12 video.log | tr '\n' ' ')"; exit 1; }
+      - name: Montar el video
+        run: |
+          set -o pipefail
+          docker compose --profile completo down
+          "$RUNNER_TEMP/venv/bin/python" video/render.py montar grabacion site/explainer.mp4 2>&1 | tee video.log ||
+            { echo "::error::$(tail -n 12 video.log | tr '\n' ' ')"; exit 1; }
+          ffmpeg -v error -ss 57 -i site/explainer.mp4 -frames:v 1 -vf scale=1280:-1 site/explainer.jpg
+          cp video/index.html site/
+          ffprobe -v error -show_entries stream=width,height,duration -of csv=p=0 site/explainer.mp4
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+  publicar:
+    needs: grabar
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - id: publicar
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

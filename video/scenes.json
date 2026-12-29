@@ -1,0 +1,111 @@
+{
+  "scenes": [
+    {
+      "kind": "title",
+      "seconds": 5,
+      "title": "Big Data on your laptop",
+      "lead": "Kafka, Spark, Hive, Postgres and Grafana in one Docker environment, built for the Big Data course at Duoc UC."
+    },
+    {
+      "seconds": 10,
+      "title": "From a sale to a live chart",
+      "flow": [
+        [
+          "Generator",
+          "Creates five sales per second"
+        ],
+        [
+          "Kafka",
+          "Receives every sale as a message"
+        ],
+        [
+          "Spark",
+          "Adds them up by region in micro-batches"
+        ],
+        [
+          "Postgres",
+          "Stores one row per region and batch"
+        ],
+        [
+          "Grafana",
+          "Draws the result as it arrives"
+        ]
+      ],
+      "caption": "The sales are synthetic. Everything that processes them is real and runs in this recording."
+    },
+    {
+      "seconds": 13,
+      "title": "One command starts everything",
+      "terminal": [
+        {
+          "cmd": "docker compose --profile completo up -d",
+          "skip_run": true
+        },
+        {
+          "cmd": "docker compose --profile completo ps --format 'table {{.Service}}\\t{{.State}}\\t{{.Status}}'",
+          "expect": "kafka"
+        }
+      ]
+    },
+    {
+      "seconds": 15,
+      "title": "Sales arrive in Kafka",
+      "terminal": [
+        {
+          "cmd": "docker exec bigdata-kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:29092 --topic transacciones --max-messages 5 --timeout-ms 40000 2>/dev/null | jq -c '{id, region, producto, total}'",
+          "expect": "region"
+        }
+      ]
+    },
+    {
+      "seconds": 18,
+      "title": "The dashboard updates by itself",
+      "live": {
+        "from": "KPIs — números clave",
+        "to": "Comparación por categoría",
+        "frames": 40,
+        "every": 4
+      },
+      "caption": "Top row: transactions, amount in Chilean pesos, last batch and active regions. Recorded over three minutes, played back faster."
+    },
+    {
+      "seconds": 9,
+      "title": "Compare regions at a glance",
+      "live": {
+        "from": "Comparación por categoría",
+        "to": "Detalle (panel Table)",
+        "frames": 1,
+        "every": 0
+      },
+      "caption": "Left: total amount by region. Right: share of transactions."
+    },
+    {
+      "seconds": 13,
+      "title": "The same data, with SQL",
+      "terminal": [
+        {
+          "cmd": "docker exec bigdata-postgres psql -U hive -d analytics -c 'SELECT region, sum(n_tx) AS sales, sum(monto_total) AS amount_clp FROM ventas_agg GROUP BY region ORDER BY 2 DESC'",
+          "expect": "Centro"
+        }
+      ]
+    },
+    {
+      "seconds": 14,
+      "title": "Tested end to end, every week",
+      "terminal": [
+        {
+          "cmd": "./scripts/probar_entorno.sh",
+          "from_file": "pruebas.txt",
+          "expect": "todo funciona"
+        }
+      ],
+      "caption": "Course check, Kafka, Hive, Prometheus, dashboard, Spark to Postgres, and Grafana. All of it runs on GitHub Actions."
+    },
+    {
+      "kind": "title",
+      "seconds": 6,
+      "title": "Try it yourself",
+      "lead": "github.com/Giocrisrai/proyecto-big-data\nGiocrisrai Godoy, professor at Duoc UC and AI Engineer"
+    }
+  ]
+}
