@@ -76,7 +76,7 @@ Las rutas `archivo:línea` se refieren a `origin/main` antes de esta actualizaci
 | Hive Metastore + tablas Parquet como único modelo de "tablas" del curso | `EA2-04` | 🟡 | Se mantiene (sigue siendo el catálogo de referencia) y se agrega **`EA2-07 lakehouse_delta`**: ACID, `UPDATE/DELETE/MERGE`, `DESCRIBE HISTORY`, *time travel*, `RESTORE`, control de esquema, `OPTIMIZE` | [Delta Lake docs](https://docs.delta.io/latest/index.html), [Maven delta-spark](https://repo1.maven.org/maven2/io/delta/delta-spark_2.13/) |
 | Compatibilidad: delta-spark 4.4.1 compilado con Spark 4.2.0 y en PyPI declara `pyspark<=4.2.0` | — | ✅ | Se usa por `spark.jars.packages` (solo SQL), sin el paquete pip, así no choca con pyspark 4.2.1. Verificado en Spark 4.2.1 | [PyPI delta-spark](https://pypi.org/project/delta-spark/) |
 | Iceberg: `iceberg-spark-runtime` 1.12 solo existe para Spark 4.0 y 4.1 | — | 📝 | Ver Propuestas | [Maven iceberg-spark-runtime-4.1](https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-runtime-4.1_2.13/) |
-| `apache/hive:4.0.1`, driver JDBC 42.7.4 | `docker/hive/Dockerfile:1,9` | ✅ | `4.2.1`, driver 42.7.15. Ojo: en 4.2.1 `beeline` necesita TTY (`docker exec -it`, como ya indican las guías); sin TTY falla con `Unable to create a terminal` | [Docker Hub apache/hive](https://hub.docker.com/r/apache/hive/tags) |
+| `apache/hive:4.0.1`, driver JDBC 42.7.4 | `docker/hive/Dockerfile:1,9` | ✅ | `4.2.1`, driver 42.7.15. Ojo: en 4.2.1 `beeline` necesita TTY (`docker exec -it`, como ya indican las guías); sin TTY falla con `Unable to create a terminal`; en scripts, `docker exec -e TERM=dumb` | [Docker Hub apache/hive](https://hub.docker.com/r/apache/hive/tags) |
 
 ### 2.5 Imágenes Docker y versiones
 

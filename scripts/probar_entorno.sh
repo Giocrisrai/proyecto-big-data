@@ -19,7 +19,7 @@ prueba() {
   local nombre="$1" limite=$((SECONDS + $2)) salida; shift 2
   until salida=$("$@" 2>&1); do
     if [ $SECONDS -ge $limite ]; then
-      fallas=$((fallas + 1)); informar "$nombre" "$(tail -n 25 <<<"$salida")"; return
+      fallas=$((fallas + 1)); informar "$nombre" "$(grep -vE '^[[:space:]]+(at |\.\.\. )' <<<"$salida" | tail -n 25)"; return
     fi
     sleep 5
   done
@@ -35,12 +35,13 @@ contiene() {
 
 verificacion_curso() { contiene 'Entorno completo OK' docker exec bigdata-jupyter python scripts/verificar_entorno.py; }
 kafka_topics() { docker exec bigdata-kafka /opt/kafka/bin/kafka-topics.sh --list --bootstrap-server localhost:29092; }
+# TERM=dumb: beeline exige una terminal (docker exec -it) y aquí puede no haberla
 hive_sql() {
-  contiene '^prueba_entorno$' docker exec bigdata-hive-server /opt/hive/bin/beeline -u jdbc:hive2://localhost:10000/ \
+  contiene '^prueba_entorno$' docker exec -e TERM=dumb bigdata-hive-server /opt/hive/bin/beeline -u jdbc:hive2://localhost:10000/ \
     --silent=true --outputformat=csv2 -e 'CREATE TABLE IF NOT EXISTS prueba_entorno (n INT); SHOW TABLES;' && return
   echo '--- hive-metastore y hive-server:'
   docker logs --tail 5 bigdata-hive-metastore 2>&1 | cut -c1-400
-  docker exec bigdata-hive-server sh -c 'grep -hE "ERROR|Caused by" /tmp/*/hive.log | tail -n 5' 2>&1 | cut -c1-400; return 1
+  docker logs --tail 5 bigdata-hive-server 2>&1 | cut -c1-400; return 1
 }
 prometheus_objetivos() {
   contiene '"3"\]' curl -fsS "http://localhost:$(puerto prometheus 9090)/api/v1/query?query=count(up==1)"
