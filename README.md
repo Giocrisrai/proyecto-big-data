@@ -1,7 +1,9 @@
 # Repositorio de Practica - Big Data (BIY7131)
 
-> **English summary.** Practice repository for the Big Data course (BIY7131) at Duoc UC: PySpark, Kafka and Hive running on Docker. The rest of this document is in Spanish.
+> **English summary.** Practice repository for the Big Data course (BIY7131) at Duoc UC: PySpark, Kafka and Hive running on Docker. The full environment is started and tested end to end every week (Kafka → Spark → Postgres → Grafana, plus Hive). The rest of this document is in Spanish.
 
+[![CI](https://github.com/Giocrisrai/proyecto-big-data/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Giocrisrai/proyecto-big-data/actions/workflows/ci.yml)
+[![Entorno Docker](https://github.com/Giocrisrai/proyecto-big-data/actions/workflows/entorno.yml/badge.svg?branch=main)](https://github.com/Giocrisrai/proyecto-big-data/actions/workflows/entorno.yml)
 ![DUOC UC](https://img.shields.io/badge/DUOC_UC-BIY7131-003DA5?style=flat-square)
 ![Semestre](https://img.shields.io/badge/Semestre-2027--1-green?style=flat-square)
 ![PySpark](https://img.shields.io/badge/PySpark-4.2-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
