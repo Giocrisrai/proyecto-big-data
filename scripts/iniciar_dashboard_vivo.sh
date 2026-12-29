@@ -2,6 +2,7 @@
 # Inicia el pipeline completo para alimentar el dashboard de Grafana en vivo.
 # Uso: ./scripts/iniciar_dashboard_vivo.sh [duracion_seg] [velocidad_tx_s]
 set -euo pipefail
+export MSYS_NO_PATHCONV=1   # Git Bash (Windows): no traducir las rutas del contenedor
 
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO_DIR"
@@ -37,20 +38,25 @@ docker exec bigdata-jupyter pkill -f 'streaming_a_postgres.py' 2>/dev/null || tr
 docker exec bigdata-jupyter pkill -f 'generar_datos_streaming.py' 2>/dev/null || true
 sleep 2
 
-# 4. Lanzar job Spark Streaming (background dentro del contenedor)
-echo ">> Iniciando Spark Streaming (Kafka -> Postgres)..."
-docker exec -d bigdata-jupyter python /home/jovyan/scripts/streaming_a_postgres.py
+# 4. Crear el topic antes que Spark: si no existe al conectarse, el job termina con error
+echo ">> Asegurando el topic 'transacciones'..."
+docker exec bigdata-kafka /opt/kafka/bin/kafka-topics.sh --create --if-not-exists \
+  --topic transacciones --bootstrap-server localhost:29092 >/dev/null
 
-# 5. Esperar a que Spark arranque
+# 5. Lanzar job Spark Streaming (background; registro en /tmp/streaming.log del contenedor)
+echo ">> Iniciando Spark Streaming (Kafka -> Postgres)..."
+docker exec -d bigdata-jupyter sh -c 'exec python /home/jovyan/scripts/streaming_a_postgres.py >/tmp/streaming.log 2>&1'
+
+# 6. Esperar a que Spark arranque
 echo ">> Esperando que Spark inicie (~30s)..."
 sleep 30
 
-# 6. Lanzar generador de transacciones (background dentro del contenedor)
+# 7. Lanzar generador de transacciones (background dentro del contenedor)
 echo ">> Iniciando generador de transacciones (${VELOCIDAD} tx/s, ${DURACION}s)..."
 docker exec -d bigdata-jupyter python /home/jovyan/scripts/generar_datos_streaming.py \
   --tipo transacciones --velocidad "${VELOCIDAD}" --duracion "${DURACION}" --topic transacciones
 
-# 7. Mostrar URLs
+# 8. Mostrar URLs
 GRAFANA_PORT="${GRAFANA_PORT:-3000}"
 if [ -f .env ]; then
   GRAFANA_PORT=$(grep -E '^GRAFANA_PORT=' .env 2>/dev/null | cut -d= -f2 || echo "${GRAFANA_PORT}")

@@ -36,8 +36,16 @@ docker exec bigdata-jupyter pkill -f streaming_a_postgres.py 2>nul
 docker exec bigdata-jupyter pkill -f generar_datos_streaming.py 2>nul
 timeout /t 2 /nobreak >nul
 
+REM El topic se crea antes que Spark: si no existe al conectarse, el job termina con error
+echo ^>^> Asegurando el topic transacciones...
+docker exec bigdata-kafka /opt/kafka/bin/kafka-topics.sh --create --if-not-exists --topic transacciones --bootstrap-server localhost:29092 >nul
+if errorlevel 1 (
+  echo ERROR: Kafka no responde. Espera un minuto y vuelve a intentar.
+  exit /b 1
+)
+
 echo ^>^> Iniciando Spark Streaming...
-docker exec -d bigdata-jupyter python /home/jovyan/scripts/streaming_a_postgres.py
+docker exec -d bigdata-jupyter sh -c "exec python /home/jovyan/scripts/streaming_a_postgres.py >/tmp/streaming.log 2>&1"
 
 echo ^>^> Esperando que Spark inicie (~30s)...
 timeout /t 30 /nobreak >nul

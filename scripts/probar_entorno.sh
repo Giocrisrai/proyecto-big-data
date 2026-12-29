@@ -8,12 +8,18 @@ export MSYS_NO_PATHCONV=1   # Git Bash (Windows): no traducir las rutas del cont
 
 puerto() { docker compose --profile completo port "$1" "$2" | sed 's/.*://'; }
 fallas=0
+# informar "nombre" "detalle": muestra la falla; en GitHub Actions la deja como anotación
+informar() {
+  echo "[FALLA] $1"; sed 's/^/        /' <<<"$2"
+  [ "${GITHUB_ACTIONS:-}" = true ] || return 0
+  local d="${2//'%'/%25}"; d="${d//$'\r'/}"; echo "::error title=$1::${d//$'\n'/%0A}"
+}
 # prueba "nombre" segundos_maximos comando...: repite hasta que funcione o se acabe el tiempo
 prueba() {
   local nombre="$1" limite=$((SECONDS + $2)) salida; shift 2
   until salida=$("$@" 2>&1); do
     if [ $SECONDS -ge $limite ]; then
-      echo "[FALLA] $nombre"; echo "$salida" | tail -n 15 | sed 's/^/        /'; fallas=$((fallas + 1)); return
+      fallas=$((fallas + 1)); informar "$nombre" "$(tail -n 25 <<<"$salida")"; return
     fi
     sleep 5
   done
@@ -31,13 +37,20 @@ verificacion_curso() { contiene 'Entorno completo OK' docker exec bigdata-jupyte
 kafka_topics() { docker exec bigdata-kafka /opt/kafka/bin/kafka-topics.sh --list --bootstrap-server localhost:29092; }
 hive_sql() {
   contiene '^prueba_entorno$' docker exec bigdata-hive-server /opt/hive/bin/beeline -u jdbc:hive2://localhost:10000/ \
-    --silent=true --outputformat=csv2 -e 'CREATE TABLE IF NOT EXISTS prueba_entorno (n INT); SHOW TABLES;'
+    --silent=true --outputformat=csv2 -e 'CREATE TABLE IF NOT EXISTS prueba_entorno (n INT); SHOW TABLES;' && return
+  echo '--- hive-metastore y hive-server:'
+  docker logs --tail 5 bigdata-hive-metastore 2>&1 | cut -c1-400
+  docker exec bigdata-hive-server sh -c 'grep -hE "ERROR|Caused by" /tmp/*/hive.log | tail -n 5' 2>&1 | cut -c1-400; return 1
 }
 prometheus_objetivos() {
   contiene '"3"\]' curl -fsS "http://localhost:$(puerto prometheus 9090)/api/v1/query?query=count(up==1)"
 }
 lotes() { docker exec bigdata-postgres psql -U "${POSTGRES_USER:-hive}" -d analytics -tAc 'SELECT count(*) FROM ventas_agg' | tr -d '[:space:]'; }
-llegan_lotes() { local n; n=$(lotes); echo "lotes: antes $antes, ahora ${n:-sin respuesta}"; [ "${n:-0}" -gt "$antes" ]; }
+llegan_lotes() {
+  local n; n=$(lotes); [ "${n:-0}" -gt "$antes" ] && return
+  echo "lotes: antes $antes, ahora ${n:-sin respuesta}. Registro de Spark:"
+  docker exec bigdata-jupyter grep -vE '^[[:space:]]+at |^$' /tmp/streaming.log | tail -n 12 | cut -c1-600; return 1
+}
 grafana_lee_ventas() {
   contiene '"values":\[\[[1-9]' curl -fsS -H 'Content-Type: application/json' "http://localhost:$(puerto grafana 3000)/api/ds/query" -d '{"from":"now-1h","to":"now",
     "queries":[{"refId":"A","datasource":{"uid":"postgres_analytics"},"format":"table","rawSql":"SELECT count(*) AS lotes FROM ventas_agg"}]}'
