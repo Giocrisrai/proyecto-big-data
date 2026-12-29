@@ -226,7 +226,7 @@
             "fillOpacity": 30,
             "lineInterpolation": "smooth",
             "lineWidth": 2,
-            "gradientMode": "scheme",
+            "gradientMode": "none",
             "showPoints": "never",
             "spanNulls": true
           },

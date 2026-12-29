@@ -2,6 +2,10 @@
 
 > **English summary.** Practice repository for the Big Data course (BIY7131) at Duoc UC: PySpark, Kafka and Hive running on Docker. The full environment is started and tested end to end every week (Kafka → Spark → Postgres → Grafana, plus Hive). The rest of this document is in Spanish.
 
+[![The Grafana dashboard updating while sales arrive](https://giocrisrai.github.io/proyecto-big-data/explainer.jpg)](https://giocrisrai.github.io/proyecto-big-data/)
+
+**[▶ Watch the video in English (1:43)](https://giocrisrai.github.io/proyecto-big-data/)** · recorded on GitHub Actions while the environment runs, with synthetic sales.
+
 [![CI](https://github.com/Giocrisrai/proyecto-big-data/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Giocrisrai/proyecto-big-data/actions/workflows/ci.yml)
 [![Entorno Docker](https://github.com/Giocrisrai/proyecto-big-data/actions/workflows/entorno.yml/badge.svg?branch=main)](https://github.com/Giocrisrai/proyecto-big-data/actions/workflows/entorno.yml)
 ![DUOC UC](https://img.shields.io/badge/DUOC_UC-BIY7131-003DA5?style=flat-square)

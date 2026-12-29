@@ -4,7 +4,7 @@ name: Video explicativo
 on:
   push:
     branches: [main]
-    paths: ["video/**", ".github/workflows/video.yml"]
+    paths: ["video/**", "docker/grafana/**", ".github/workflows/video.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
       - name: Herramientas
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q ffmpeg fonts-inter fonts-jetbrains-mono fonts-noto-color-emoji
+          sudo apt-get install -y -q --no-install-recommends ffmpeg fonts-inter fonts-jetbrains-mono fonts-noto-color-emoji
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install -q playwright==1.60.0
           mkdir grabacion site

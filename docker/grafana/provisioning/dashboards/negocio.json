@@ -77,7 +77,7 @@
       "fieldConfig": {
         "defaults": {
           "color": { "mode": "palette-classic" },
-          "unit": "short",
+          "unit": "currency:$",
           "decimals": 0,
           "thresholds": { "mode": "absolute", "steps": [{ "color": "blue", "value": null }] }
         }
@@ -199,7 +199,7 @@
             "axisLabel": "transacciones / min",
             "drawStyle": "bars",
             "fillOpacity": 80,
-            "gradientMode": "scheme",
+            "gradientMode": "none",
             "lineInterpolation": "linear",
             "lineWidth": 1,
             "pointSize": 5,
@@ -208,7 +208,7 @@
             "stacking": { "group": "A", "mode": "none" },
             "thresholdsStyle": { "mode": "off" }
           },
-          "unit": "short",
+          "unit": "short", "min": 0,
           "decimals": 0
         }
       },
@@ -246,17 +246,17 @@
             "spanNulls": true,
             "stacking": { "group": "A", "mode": "none" }
           },
-          "unit": "short",
+          "unit": "currency:$",
           "decimals": 0
         },
         "overrides": [
-          { "matcher": { "id": "byName", "options": "Norte" }, "properties": [{ "id": "color", "value": { "fixedColor": "blue", "mode": "fixed" } }] },
-          { "matcher": { "id": "byName", "options": "Centro" }, "properties": [{ "id": "color", "value": { "fixedColor": "green", "mode": "fixed" } }] },
-          { "matcher": { "id": "byName", "options": "Sur" }, "properties": [{ "id": "color", "value": { "fixedColor": "orange", "mode": "fixed" } }] }
+          { "matcher": { "id": "byRegexp", "options": "/Norte/" }, "properties": [{ "id": "color", "value": { "fixedColor": "blue", "mode": "fixed" } }] },
+          { "matcher": { "id": "byRegexp", "options": "/Centro/" }, "properties": [{ "id": "color", "value": { "fixedColor": "green", "mode": "fixed" } }] },
+          { "matcher": { "id": "byRegexp", "options": "/Sur/" }, "properties": [{ "id": "color", "value": { "fixedColor": "orange", "mode": "fixed" } }] }
         ]
       },
       "options": {
-        "legend": { "calcs": ["last"], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "legend": { "calcs": ["lastNotNull"], "displayMode": "list", "placement": "bottom", "showLegend": true },
         "tooltip": { "mode": "multi", "sort": "desc" }
       },
       "targets": [
@@ -283,8 +283,8 @@
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 22 },
       "fieldConfig": {
         "defaults": {
-          "color": { "mode": "continuous-GrYlRd" },
-          "unit": "short",
+          "color": { "mode": "fixed", "fixedColor": "blue" },
+          "unit": "currency:$",
           "decimals": 0,
           "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }] },
           "min": 0
@@ -295,7 +295,7 @@
         "minVizHeight": 10,
         "minVizWidth": 0,
         "orientation": "horizontal",
-        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false },
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": true },
         "showUnfilled": true,
         "valueMode": "color"
       },
@@ -319,7 +319,12 @@
           "color": { "mode": "palette-classic" },
           "unit": "short",
           "decimals": 0
-        }
+        },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "Norte" }, "properties": [{ "id": "color", "value": { "fixedColor": "blue", "mode": "fixed" } }] },
+          { "matcher": { "id": "byName", "options": "Centro" }, "properties": [{ "id": "color", "value": { "fixedColor": "green", "mode": "fixed" } }] },
+          { "matcher": { "id": "byName", "options": "Sur" }, "properties": [{ "id": "color", "value": { "fixedColor": "orange", "mode": "fixed" } }] }
+        ]
       },
       "options": {
         "legend": { "displayMode": "table", "placement": "right", "showLegend": true, "values": ["value", "percent"] },
@@ -357,7 +362,7 @@
         "overrides": [
           {
             "matcher": { "id": "byName", "options": "Monto (CLP)" },
-            "properties": [{ "id": "unit", "value": "short" }, { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "gradient" } }]
+            "properties": [{ "id": "unit", "value": "currency:$" }, { "id": "custom.cellOptions", "value": { "type": "color-background", "mode": "gradient" } }]
           },
           {
             "matcher": { "id": "byName", "options": "Tx en lote" },
